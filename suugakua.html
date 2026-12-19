@@ -1,0 +1,296 @@
+<!doctype html><html><head><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="勉強アプリ"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#fff1dc"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>文字式の計算 復習ノート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;800&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap">
+<style>
+/* Layout: 方眼ノートの上に、章ごとの「ポイント→例題→練習」を縦に積む。答えは赤ペン色。 */
+:root{
+  --bg:#f4f7fa; --grid:#e3eaf1; --paper:#ffffff; --ink:#1d2a39; --muted:#5b6a7c;
+  --line:#d3dde8; --accent:#2c56c9; --accent-soft:#e6edfb; --red:#c8372d; --red-soft:#fbeceb;
+  --ok:#1f8a4c; --ok-soft:#e5f4ea;
+  --f-head:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-math:"STIX Two Text","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121821; --grid:#1a2230; --paper:#19212d; --ink:#e4eaf2; --muted:#9aa8b9;
+  --line:#2b3646; --accent:#7ea2ff; --accent-soft:#1f2a44; --red:#ff7b6e; --red-soft:#3a2023;
+  --ok:#5fd08e; --ok-soft:#18311f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121821; --grid:#1a2230; --paper:#19212d; --ink:#e4eaf2; --muted:#9aa8b9;
+  --line:#2b3646; --accent:#7ea2ff; --accent-soft:#1f2a44; --red:#ff7b6e; --red-soft:#3a2023;
+  --ok:#5fd08e; --ok-soft:#18311f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+header.top{padding-block:28px 12px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--f-head);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.25;margin:4px 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:62ch;color:var(--muted)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin-top:16px}
+nav.toc .in{max-width:960px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg);display:flex;gap:6px;align-items:center}
+nav.toc a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc .sc{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.tips .card h3{margin:0 0 4px;font-family:var(--f-head);font-size:16px}
+.tips .card p{margin:0;font-size:15px}
+section.ch{margin-top:40px;scroll-margin-top:70px}
+.chhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.chno{font-family:var(--f-head);font-weight:800;color:var(--accent);font-size:15px;letter-spacing:.06em}
+h2{font-family:var(--f-head);font-weight:800;font-size:clamp(22px,4.5vw,28px);margin:0;text-wrap:balance}
+.chscore{margin-left:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.grid2>*{min-width:0}
+.box h3{margin:0 0 8px;font-family:var(--f-head);font-size:16px}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin:4px 0}
+.box.miss{border-color:var(--red);background:var(--red-soft)}
+.box.miss h3{color:var(--red)}
+.ex{margin-top:12px}
+.ex .q{font-size:19px}
+.steps{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.steps div{margin:3px 0}
+.lbl{display:inline-block;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:14px}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.p.good{border-color:var(--ok)}
+.p.bad{border-color:var(--red)}
+.p .num{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.p .num .mark{margin-left:auto;font-weight:700}
+.p.good .mark{color:var(--ok)} .p.bad .mark{color:var(--red)}
+.p .q{font-size:19px;overflow-x:auto;padding-block:2px}
+.p .ans{color:var(--red);font-size:18px;border-top:1px dashed var(--line);padding-top:8px}
+.p .ans .h{color:var(--muted);font-size:14px;margin-top:4px;line-height:1.7}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.show{border-color:var(--accent);color:var(--accent)}
+button.ok{border-color:var(--ok);color:var(--ok)}
+button.ng{border-color:var(--red);color:var(--red)}
+button.ok[aria-pressed="true"]{background:var(--ok-soft)}
+button.ng[aria-pressed="true"]{background:var(--red-soft)}
+button.big{background:var(--accent);color:var(--paper);border-color:var(--accent);font-size:15px;padding:8px 16px}
+.m{font-family:var(--f-math)}
+.m i{font-style:italic;font-family:var(--f-math);padding-right:.04em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>span{padding:0 .2em}
+.fr>span:first-child{border-bottom:1.2px solid currentColor}
+.fr .fr{font-size:.9em}
+sup{font-size:.68em;line-height:0}
+.test{margin-top:40px}
+.test .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.test .res{font-family:var(--f-head);font-size:18px;font-variant-numeric:tabular-nums}
+.from{font-size:12px;color:var(--muted)}
+footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:no-preference){.p{transition:border-color .15s}}
+</style>
+
+<header class="top wrap">
+  <div class="eyebrow">中1 数学a ・ 2学期期末 ・ 第4章 式と計算</div>
+  <h1>文字式の計算 復習ノート</h1>
+  <p class="lead">期末テストの範囲（文字式の計算・式の値・等式変形）を、ポイント→例題→練習の順でまとめました。練習は自分で解いてから「答え」を開き、○か×をつけていきます。記録はこの端末に残ります。</p>
+  <div class="tips">
+    <div class="card"><h3>答えは解答欄へ</h3><p>途中の計算は余白でOK。でも答えは必ず解答欄に書く。余白で合っていても点にならないことがあります。</p></div>
+    <div class="card"><h3>符号を最初に決める</h3><p>かけ算・わり算は「符号 → 数 → 文字」の順。マイナスの個数が奇数なら −、偶数なら ＋。</p></div>
+    <div class="card"><h3>わり算は逆数のかけ算に</h3><p>÷ のあとを分母に回してから約分すると、ミスが減ります。</p></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章"><div class="in" id="toc"></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap">
+  <section class="test card" id="test">
+    <div class="chhead"><span class="chno">まとめ</span><h2>ランダム確認テスト 10問</h2></div>
+    <p style="margin:6px 0 0;color:var(--muted)">全部の章からランダムに10問出します。○×をつけると点数が出ます。</p>
+    <div class="bar"><button class="big" id="mk" type="button">新しく10問つくる</button><span class="res" id="tres"></span></div>
+    <div class="probs" id="tp"></div>
+  </section>
+  <footer>学習プリント No.3・No.10・練習問題と同じタイプの問題をもとに作成。記録を消すには <button type="button" id="reset">○×をすべてリセット</button></footer>
+</div>
+
+<script>
+function R(s){let o='',i=0;
+  function grp(){let d=0,st=i+1;for(;i<s.length;i++){if(s[i]=='{')d++;else if(s[i]=='}'){d--;if(d==0){const g=s.slice(st,i);i++;return g}}}return ''}
+  while(i<s.length){const c=s[i];
+    if(c=='<'){const j=s.indexOf('>',i);o+=s.slice(i,j+1);i=j+1;continue}
+    if(c=='\\'&&s[i+1]=='f'){i+=2;const a=grp(),b=grp();o+='<span class="fr"><span>'+R(a)+'</span><span>'+R(b)+'</span></span>';continue}
+    if(c=='^'){i++;let g;if(s[i]=='{')g=grp();else g=s[i++];o+='<sup>'+R(g)+'</sup>';continue}
+    if(/[a-zA-Z]/.test(c)){o+='<i>'+c+'</i>';i++;continue}
+    if(c=='-'){o+='−';i++;continue}
+    if(c=='*'){o+=' × ';i++;continue}
+    if(c=='/'){o+=' ÷ ';i++;continue}
+    o+=c;i++}
+  return o}
+const M=s=>'<span class="m">'+R(s)+'</span>';
+
+const S=[
+{id:'yougo',no:'1',t:'用語（項・係数・次数）',
+ pts:['数と文字のかけ算だけの式が<b>単項式</b>（例 '+M('-3x^2y')+'）。単項式の和が<b>多項式</b>。',
+      '<b>係数</b>：文字の前の数。'+M('-\\f{2}{3}a^2b')+' の係数は '+M('-\\f{2}{3}')+'。',
+      '<b>次数</b>：かけている文字の個数。'+M('a^2b')+' は '+M('a*a*b')+' なので3次。',
+      '多項式の次数は、各項の次数のうち<b>いちばん大きいもの</b>。'],
+ miss:['定数項（文字のない項）も「項」に数える。',''+M('x')+' の係数は 1、'+M('-x')+' の係数は −1。'],
+ ex:{q:'3x^2y-5xy+7 は何次式？',st:['項は '+M('3x^2y')+'、'+M('-5xy')+'、'+M('7'),'次数はそれぞれ 3、2、0','いちばん大きいのは 3 → <b>3次式</b>']},
+ P:[{q:'-\\f{2}{3}a^2b の係数と次数',a:'係数 -\\f{2}{3}、次数 3'},
+    {q:'4x^3-2x^2y^2+x の次数',a:'4次式',h:'-2x^2y^2 が 2+2=4次'},
+    {q:'\\f{xy}{5} の係数',a:'\\f{1}{5}',h:'\\f{xy}{5}=\\f{1}{5}xy'},
+    {q:'a^2-3ab+b^2-6 の項をすべて',a:'a^2、-3ab、b^2、-6'}]},
+
+{id:'shisu',no:'2',t:'指数法則・累乗',
+ pts:[M('a^m*a^n=a^{m+n}')+'　（かけたら指数を<b>たす</b>）',
+      M('(a^m)^n=a^{mn}')+'　（累乗の累乗は指数を<b>かける</b>）',
+      M('(ab)^n=a^nb^n')+'　（かっこの中の<b>全部</b>に指数がかかる）',
+      M('(-3x^2)^4')+' は「'+M('-3x^2')+' を 4 個かける」こと。'],
+ miss:[M('(-2a)^3')+' と '+M('-(2a)^3')+' はちがう式。かっこの外のマイナスは累乗されない。','係数の累乗を忘れない：'+M('(2a)^3=8a^3')+'（'+M('2a^3')+' ではない）'],
+ ex:{q:'(-\\f{1}{2}a^2b)^3',st:['符号：マイナスが3個 → −','数：'+M('(\\f{1}{2})^3=\\f{1}{8}'),'文字：'+M('(a^2)^3=a^6')+'、'+M('b^3'),'答え '+M('-\\f{1}{8}a^6b^3')]},
+ P:[{q:'a^3*a^4',a:'a^7'},
+    {q:'(x^2)^3',a:'x^6'},
+    {q:'(2a)^3',a:'8a^3'},
+    {q:'(-3x^2)^2',a:'9x^4'},
+    {q:'-(2xy)^4',a:'-16x^4y^4',h:'かっこの外の − はそのまま残る'},
+    {q:'(-\\f{1}{2}a)^3',a:'-\\f{1}{8}a^3'},
+    {q:'(\\f{2xy}{3})^2',a:'\\f{4x^2y^2}{9}'},
+    {q:'(-x^2y^5z^3)^3',a:'-x^6y^{15}z^9',h:'奇数乗なので − が残る'},
+    {q:'(0.1ab^4c)^3',a:'0.001a^3b^{12}c^3'},
+    {q:'(-3x^2)^4',a:'81x^8',h:'偶数乗なので ＋'}]},
+
+{id:'tankou',no:'3',t:'単項式のかけ算・わり算',
+ pts:['かけ算は「<b>符号 → 数 → 文字</b>」の順に計算する。',
+      'わり算は逆数をかける：'+M('/ (-\\f{2}{3}xy^2)')+' → '+M('* (-\\f{3}{2xy^2})'),
+      '×÷がまざった式は、<b>÷のあとを分母</b>、それ以外を分子に置いた1つの分数にしてから約分する。',
+      '累乗があるときは、<b>累乗を先に</b>計算する。'],
+ miss:[M('/ \\f{3}{4}x')+' は '+M('* \\f{4}{3x}')+'。'+M('x')+' も分母に行く（'+M('\\f{4}{3}x')+' ではない）。','左から順に計算する。'+M('a/b*c')+' の '+M('c')+' は分子。'],
+ ex:{q:'(-4ab^2)^2/(-2ab)^3*ab',st:['累乗を先に：'+M('16a^2b^4 / (-8a^3b^3) * ab'),'1つの分数に：'+M('-\\f{16a^2b^4*ab}{8a^3b^3}'),'約分：'+M('16/8=2')+'、'+M('a^3/a^3=1')+'、'+M('b^5/b^3=b^2'),'答え '+M('-2b^2')]},
+ P:[{q:'(-3x)*(-4y)',a:'12xy'},
+    {q:'\\f{12}{5}ab*\\f{10}{3}bc',a:'8ab^2c',h:'\\f{12*10}{5*3}=8'},
+    {q:'9a^2b^3/(-3a^2)',a:'-3b^3'},
+    {q:'6xy^3/(-4xy)',a:'-\\f{3}{2}y^2'},
+    {q:'4x^2y^3/(-\\f{2}{3}xy^2)',a:'-6xy',h:'4x^2y^3*(-\\f{3}{2xy^2})'},
+    {q:'-\\f{1}{2}x^3y^2/\\f{3}{4}x^2y^4',a:'-\\f{2x}{3y^2}',h:'-\\f{1}{2}*\\f{4}{3} で係数は -\\f{2}{3}、y は分母に2個残る'},
+    {q:'3a^2/a^3*(-a)',a:'-3',h:'\\f{3a^2*a}{a^3} の文字は全部約分で消える'},
+    {q:'-3a^2b^3/6ab/(-8ab)',a:'\\f{b}{16}',h:'分母は 6ab*(-8ab)=-48a^2b^2。マイナス2個で ＋'},
+    {q:'\\f{2}{3}x^4y^6/(-\\f{3}{4}xy^2)^2',a:'\\f{32}{27}x^2y^2',h:'(-\\f{3}{4}xy^2)^2=\\f{9}{16}x^2y^4'},
+    {q:'(\\f{2}{3}x^3y)^3/(-2x^2y^3)^2*9x^2y^4',a:'\\f{2}{3}x^7y',h:'\\f{8}{27}x^9y^3/4x^4y^6*9x^2y^4。係数 \\f{8*9}{27*4}=\\f{2}{3}'}]},
+
+{id:'takou',no:'4',t:'多項式のたし算・ひき算（分数の式も）',
+ pts:['かっこをはずして、<b>同類項</b>（文字と次数が同じ項）をまとめる。',
+      '<b>−( )</b> をはずすときは、かっこの中の<b>全部の符号</b>を変える。',
+      '分数の式は<b>通分</b>して1つの分数に。分子には<b>かっこ</b>をつけてから展開する。',
+      '分数の式の計算では、分母をはらって消してはいけない（方程式とちがう）。'],
+ miss:[M('-\\f{3x+y}{8}')+' を通分して '+M('-3x+y')+' と書くミス。正しくは '+M('-(3x+y)=-3x-y')+'。','分母を消して答えてしまうミス。答えは分数のまま。'],
+ ex:{q:'\\f{2x-y}{2}-\\f{3x+y}{8}',st:['分母を 8 にそろえる：'+M('\\f{4(2x-y)-(3x+y)}{8}'),'分子を展開：'+M('8x-4y-3x-y'),'まとめる：'+M('5x-5y'),'答え '+M('\\f{5x-5y}{8}')]},
+ P:[{q:'(3a-2b)-(5a-4b)',a:'-2a+2b'},
+    {q:'(2x^2-3x+1)+(-x^2+5x-4)',a:'x^2+2x-3'},
+    {q:'7(a+2b-3c)-3(6c-b-2a)',a:'13a+17b-39c',h:'7a+14b-21c-18c+3b+6a'},
+    {q:'3(4x^2-2xy+y^2)-2(6x^2+5xy+2y^2)',a:'-16xy-y^2',h:'x^2 の項は 12x^2-12x^2=0 で消える'},
+    {q:'\\f{2a+b}{4}-\\f{a+2b}{6}',a:'\\f{4a-b}{12}',h:'\\f{3(2a+b)-2(a+2b)}{12}'},
+    {q:'\\f{x-3y}{3}+\\f{x+y}{2}',a:'\\f{5x-3y}{6}',h:'\\f{2(x-3y)+3(x+y)}{6}'},
+    {q:'\\f{7a-2b}{4}-2a-\\f{4a-3b}{6}',a:'-\\f{11a}{12}',h:'\\f{3(7a-2b)-24a-2(4a-3b)}{12}=\\f{-11a}{12}'}]},
+
+{id:'bunpai',no:'5',t:'単項式×多項式・多項式÷単項式',
+ pts:['分配法則：'+M('a(b+c)=ab+ac')+'。<b>全部の項</b>にかける。',
+      '多項式÷単項式は、<b>各項を</b>わる。'+M('(12x^2y-8xy^2)/4xy=\\f{12x^2y}{4xy}-\\f{8xy^2}{4xy}'),
+      '分数でわるときは逆数をかけてから分配する。'],
+ miss:['うしろの項にかけ忘れる：'+M('-3a(2a-5b)')+' の '+M('-5b')+' にも '+M('-3a')+' をかける。','負の数でわると、全部の項の符号が変わる。'],
+ ex:{q:'(4x^2-6xy)/\\f{2}{3}x',st:['逆数をかける：'+M('(4x^2-6xy)*\\f{3}{2x}'),'各項に：'+M('\\f{4x^2*3}{2x}-\\f{6xy*3}{2x}'),'答え '+M('6x-9y')]},
+ P:[{q:'-3a(2a-5b)',a:'-6a^2+15ab'},
+    {q:'\\f{1}{2}x(4x-6y+2)',a:'2x^2-3xy+x'},
+    {q:'(12x^2y-8xy^2)/4xy',a:'3x-2y'},
+    {q:'(6a^2b-9ab^2)/(-3ab)',a:'-2a+3b'},
+    {q:'2a(a-3b)-3b(2a-b)',a:'2a^2-12ab+3b^2',h:'2a^2-6ab-6ab+3b^2'},
+    {q:'(9a^3b^2-6a^2b)/(-\\f{3}{2}a^2b)',a:'-6ab+4',h:'*(-\\f{2}{3a^2b}) を各項に'}]},
+
+{id:'atai',no:'6',t:'式の値',
+ pts:['<b>先に式を簡単にしてから</b>代入する。計算がぐっと楽になる。',
+      '負の数・分数を代入するときは<b>かっこ</b>をつける：'+M('a=-2')+' なら '+M('a^2=(-2)^2=4'),
+      '分数の式は、通分して1つにまとめてから代入するとよい。'],
+ miss:[M('-a^2')+' に '+M('a=-2')+' → '+M('-(-2)^2=-4')+'（'+M('+4')+' ではない）','約分できる文字は代入前に消しておく。'],
+ ex:{q:'a=-2,\u3000b=3 のとき 2a^2b/ab*3b',st:['先に簡単に：'+M('\\f{2a^2b*3b}{ab}=6ab'),'代入：'+M('6*(-2)*3'),'答え '+M('-36')]},
+ P:[{q:'a=-2,\u3000b=3 のとき<br>2a(a-3b-2)-3b(2a-b+1)',a:'106',h:'かっこの中を先に数にすると早い：2a*(-13)=52、-3b*(-6)=54'},
+    {q:'a=-2,\u3000b=3 のとき<br>\\f{2a+b}{4}-\\f{a+2b}{6}',a:'-\\f{11}{12}',h:'まとめると \\f{4a-b}{12}'},
+    {q:'a=-2,\u3000b=3 のとき<br>4a^2b/(-6ab)*(-\\f{9}{8}a^2b)',a:'-18',h:'まとめると \\f{3}{4}a^3b → \\f{3}{4}*(-8)*3'},
+    {q:'x=-\\f{1}{3},\u3000y=-2 のとき<br>5(3x+y)-2(-3x-2y)',a:'-25',h:'まとめると 21x+9y'},
+    {q:'x=-\\f{1}{3},\u3000y=-2 のとき<br>\\f{1}{2}x^2y/\\f{3}{4}x*(-3y)',a:'\\f{8}{3}',h:'まとめると -2xy^2'},
+    {q:'x=-\\f{1}{3},\u3000y=-2 のとき<br>3(4x^2-2xy+y^2)-2(6x^2+5xy+2y^2)',a:'-\\f{44}{3}',h:'まとめると -16xy-y^2 → -\\f{32}{3}-4'},
+    {q:'x=-\\f{1}{3},\u3000y=-2 のとき<br>\\f{1}{5}x^2y^4/(-\\f{2}{5}x^2y^3)^2*8x^2y^3',a:'-20',h:'まとめると 10y（x は全部消える）'}]},
+
+{id:'henkei',no:'7',t:'等式変形（比の式も）',
+ pts:['「[ ] の文字について解く」＝ その文字を <b>左辺にひとりだけ</b>にする。',
+      '方程式と同じ手順：<b>移項 → 両辺を係数でわる</b>。',
+      'かっこや分数があれば、先に<b>展開・分母をはらう</b>。',
+      '比の式は <b>外項の積 ＝ 内項の積</b>：'+M('a:b=c:d')+' なら '+M('ad=bc')],
+ miss:['移項したら符号を変える。','両辺をわるとき、右辺の<b>すべての項</b>をわる：'+M('\\f{c-ax}{b}')+'（'+M('c-\\f{ax}{b}')+' ではない）'],
+ ex:{q:'2:(3y-5)=3:(3x+4)\u3000[y]',st:['外項の積＝内項の積：'+M('2(3x+4)=3(3y-5)'),'展開：'+M('6x+8=9y-15'),'y を左辺に：'+M('9y=6x+23'),'答え '+M('y=\\f{6x+23}{9}')]},
+ P:[{q:'a+2b+c=0\u3000[b]',a:'b=\\f{-a-c}{2}',h:'2b=-a-c'},
+    {q:'ℓ=2πr\u3000[r]',a:'r=\\f{ℓ}{2π}'},
+    {q:'V=\\f{Sh}{3}\u3000[S]',a:'S=\\f{3V}{h}'},
+    {q:'ax+by=c\u3000[y]',a:'y=\\f{c-ax}{b}'},
+    {q:'S=A(2+3r)\u3000[r]',a:'r=\\f{S-2A}{3A}',h:'S=2A+3Ar → 3Ar=S-2A'},
+    {q:'ℓ=2(a+b+c)\u3000[c]',a:'c=\\f{ℓ}{2}-a-b',h:'\\f{ℓ-2a-2b}{2} でも正解'},
+    {q:'\\f{a(b+c)}{2}=d\u3000[b]',a:'b=\\f{2d}{a}-c',h:'a(b+c)=2d → b+c=\\f{2d}{a}。\\f{2d-ac}{a} でも正解'},
+    {q:'z=y(2+\\f{x}{10})\u3000[x]',a:'x=\\f{10z-20y}{y}',h:'z=2y+\\f{xy}{10} → \\f{xy}{10}=z-2y'},
+    {q:'a:b=2:3\u3000[a]',a:'a=\\f{2b}{3}',h:'3a=2b'},
+    {q:'(a+1):b=3:1\u3000[a]',a:'a=3b-1'},
+    {q:'(x-y):y=4:5\u3000[y]',a:'y=\\f{5x}{9}',h:'5(x-y)=4y → 5x=9y'},
+    {q:'(2a-1):(3b-2)=5:2\u3000[a]',a:'a=\\f{15b-8}{4}',h:'2(2a-1)=5(3b-2) → 4a=15b-8'},
+    {q:'(a+3):(b-5)=4:7\u3000[b]',a:'b=\\f{7a+41}{4}',h:'7(a+3)=4(b-5) → 4b=7a+41'},
+    {q:'(x+2y):(x-2)=3:2\u3000[y]',a:'y=\\f{x-6}{4}',h:'2(x+2y)=3(x-2) → 4y=x-6'}]}
+];
+
+let rec={};try{rec=JSON.parse(localStorage.getItem('mathA_rec')||'{}')}catch(e){rec={}}
+function save(){try{localStorage.setItem('mathA_rec',JSON.stringify(rec))}catch(e){}}
+
+function probEl(p,key,label,onMark){
+  const d=document.createElement('div');d.className='p';
+  d.innerHTML='<div class="num"><span>'+label+'</span><span class="mark"></span></div>'+
+   '<div class="q m">'+R(p.q)+'</div>'+
+   '<div class="ans m" hidden>'+R(p.a)+(p.h?'<div class="h">'+R(p.h)+'</div>':'')+'</div>'+
+   '<div class="row"><button type="button" class="show">答え</button><button type="button" class="ok" aria-pressed="false">○ できた</button><button type="button" class="ng" aria-pressed="false">× まちがえた</button></div>';
+  const ans=d.querySelector('.ans'),sh=d.querySelector('.show'),ok=d.querySelector('.ok'),ng=d.querySelector('.ng'),mk=d.querySelector('.mark');
+  function paint(){const v=rec[key];d.classList.toggle('good',v===1);d.classList.toggle('bad',v===0);
+    ok.setAttribute('aria-pressed',v===1);ng.setAttribute('aria-pressed',v===0);mk.textContent=v===1?'○':v===0?'×':''}
+  sh.onclick=()=>{ans.hidden=!ans.hidden;sh.textContent=ans.hidden?'答え':'答えをかくす'};
+  ok.onclick=()=>{rec[key]=rec[key]===1?undefined:1;save();paint();onMark()};
+  ng.onclick=()=>{rec[key]=rec[key]===0?undefined:0;save();paint();ans.hidden=false;sh.textContent='答えをかくす';onMark()};
+  d._paint=paint;paint();return d}
+
+const main=document.getElementById('main'),toc=document.getElementById('toc');
+const scoreEls={},tocEls={},cards=[];
+function upd(){S.forEach(s=>{let o=0,n=0;s.P.forEach((p,i)=>{const v=rec[s.id+i];if(v===1)o++;if(v===0)n++});
+  const t=s.P.length;scoreEls[s.id].textContent='○ '+o+' ／ × '+n+' ／ 全'+t+'問';tocEls[s.id].textContent=o+'/'+t});
+  cards.forEach(c=>c._paint())}
+S.forEach(s=>{
+  const a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.no+' '+s.t.replace(/（.*）/,'')+' <span class="sc"></span>';toc.appendChild(a);tocEls[s.id]=a.querySelector('.sc');
+  const sec=document.createElement('section');sec.className='ch';sec.id=s.id;
+  sec.innerHTML='<div class="chhead"><span class="chno">第'+s.no+'節</span><h2>'+s.t+'</h2><span class="chscore"></span></div>'+
+   '<div class="grid2"><div class="card box"><h3>ポイント</h3><ul>'+s.pts.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+   '<div class="card box miss"><h3>よくあるミス</h3><ul>'+s.miss.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
+   '<div class="card ex"><span class="lbl">例題</span><div class="q m">'+R(s.ex.q)+'</div><div class="steps">'+s.ex.st.map(x=>'<div>'+x+'</div>').join('')+'</div></div>'+
+   '<div class="probs"></div>';
+  scoreEls[s.id]=sec.querySelector('.chscore');
+  const pr=sec.querySelector('.probs');
+  s.P.forEach((p,i)=>{const e=probEl(p,s.id+i,'('+(i+1)+')',upd);cards.push(e);pr.appendChild(e)});
+  main.appendChild(sec)});
+
+const all=[];S.forEach(s=>s.P.forEach((p,i)=>all.push({p,key:s.id+i,from:s.t.replace(/（.*）/,'')})));
+const tp=document.getElementById('tp'),tres=document.getElementById('tres');
+let tk={};
+function tscore(){const v=Object.values(tk);const o=v.filter(x=>x===1).length,done=v.filter(x=>x!==undefined).length;
+  tres.textContent=done?('○ '+o+' 問 ／ 採点済み '+done+' ／ 10'):''}
+function make(){tp.innerHTML='';tk={};const pool=all.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  pool.slice(0,10).forEach((x,i)=>{const key='t'+i;delete rec[key];
+    const e=probEl(x.p,key,'第'+(i+1)+'問 <span class="from">'+x.from+'</span>',()=>{tk[key]=rec[key];tscore()});tp.appendChild(e)});tscore()}
+document.getElementById('mk').onclick=make;
+document.getElementById('reset').onclick=()=>{rec={};save();upd();make()};
+make();upd();
+</script>
+
+<a id="apphome" href="./" aria-label="ホームにもどる">🏠 ホーム</a><style>#apphome{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9998;background:#2b2622;color:#fff8ee;font:700 15px/1 'Hiragino Sans',sans-serif;text-decoration:none;padding:12px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.9}</style><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script></body></html>

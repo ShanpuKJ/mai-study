@@ -1,0 +1,539 @@
+<!doctype html><html><head><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="勉強アプリ"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#fff1dc"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>数学b 図形ドリル</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1p:wght@400;500;700&display=swap">
+<style>
+/* Layout: 方眼ノートの上にタブ切り替えのドリル。1問ずつカードで出し、すぐに○×が返る */
+:root{
+  --bg:#f3f7fb; --grid:#dfe8f2; --paper:#ffffff; --fg:#1d2a3a; --muted:#5b6b7e; --line:#c9d6e4;
+  --accent:#1f6f8b; --accent-soft:#e1f0f5; --ok:#1f8a4c; --ok-soft:#e2f4e9; --ng:#c2412d; --ng-soft:#fbe7e3;
+  --mark:#f2b705;
+  --f-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --f-body:"M PLUS 1p","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121a24; --grid:#1b2632; --paper:#1a2430; --fg:#e6edf5; --muted:#9aabbd; --line:#2e3d4e;
+  --accent:#5fb7d4; --accent-soft:#1d3440; --ok:#5ccf8a; --ok-soft:#173326; --ng:#f08a74; --ng-soft:#3a1f1a; --mark:#f2c94c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a24; --grid:#1b2632; --paper:#1a2430; --fg:#e6edf5; --muted:#9aabbd; --line:#2e3d4e;
+  --accent:#5fb7d4; --accent-soft:#1d3440; --ok:#5ccf8a; --ok-soft:#173326; --ng:#f08a74; --ng-soft:#3a1f1a; --mark:#f2c94c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header h1{font-family:var(--f-head);font-weight:900;font-size:1.6rem;margin:0;letter-spacing:.02em;text-wrap:balance}
+header p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+.goal{display:inline-block;background:var(--mark);color:#1d2a3a;font-weight:700;padding:0 .5em;border-radius:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+nav button{font:inherit;font-family:var(--f-head);font-weight:700;font-size:.95rem;border:2px solid var(--line);background:var(--paper);color:var(--fg);
+  padding:6px 12px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+nav button:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--f-head);font-size:1.2rem;margin:0}
+.lead{color:var(--muted);margin:0;font-size:.92rem}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{font-size:1.15rem;font-weight:500;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{font:inherit;font-size:1.15rem;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--fg);cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.ng{background:var(--ng-soft);border-color:var(--ng)}
+.maru{font-family:var(--f-head);font-weight:900;font-size:2rem;line-height:1}
+.fb{border-radius:10px;padding:10px 12px;font-size:.98rem}
+.fb.ok{background:var(--ok-soft);color:var(--fg);border-left:5px solid var(--ok)}
+.fb.ng{background:var(--ng-soft);color:var(--fg);border-left:5px solid var(--ng)}
+.fb b{font-family:var(--f-head)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-family:var(--f-head);font-weight:700;padding:8px 16px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer;white-space:nowrap;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--accent)}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:1.3rem}
+.ans input{font:inherit;width:6.5em;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.pi{font-family:"Times New Roman",serif;font-style:italic;font-size:1.5rem}
+.fig{display:flex;justify-content:center}
+.fig svg{max-width:100%;height:auto}
+.fig svg .s{stroke:var(--fg);fill:none;stroke-width:2.5}
+.fig svg .f{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.fig svg .ax{stroke:var(--ng);stroke-width:2;stroke-dasharray:6 5}
+.fig svg .hl{stroke:var(--ng);stroke-width:4.5;fill:none}
+.fig svg .hlw{stroke:var(--ng);stroke-width:4.5}
+.fig svg .hl2{stroke:var(--accent);stroke-width:4.5;fill:none}
+.fig svg .hf{fill:var(--ng-soft);stroke:var(--ng);stroke-width:2.5}
+.fig svg .dash{stroke-dasharray:5 4}
+.fig svg .dot{fill:var(--fg)}
+.fig svg .dotr{fill:var(--ng)}
+.fig svg text.tr{fill:var(--ng);font-weight:700}
+.fig svg text.tb{fill:var(--accent);font-weight:700}
+.fig svg text.b{font-weight:700;font-size:14px}
+.fb .fig{margin-top:8px;background:var(--paper);border-radius:8px;padding:6px}
+.steps{margin:6px 0 0;padding-left:1.4em}
+.steps li{margin:.3em 0}
+.kanji{font-family:var(--f-head);font-size:1.4rem}
+.point{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--paper);border:2px solid var(--accent);font-weight:700;color:var(--fg)}
+.point.ng{border-color:var(--ng);font-weight:500}
+.fb .fig svg{width:100%;max-width:340px}
+.res{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.res th,.res td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);font-size:.95rem}
+.res th{color:var(--muted);font-weight:500;font-size:.8rem}
+.res td:first-child{white-space:nowrap}
+.res td:last-child{display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:10px;background:var(--grid);border-radius:5px;overflow:hidden;min-width:60px}
+.bar span{display:block;height:100%}
+.num{white-space:nowrap}
+.nglist{margin:6px 0 0;padding-left:1.1em}
+.nglist li{margin:.35em 0}
+.tag{display:inline-block;font-size:.75rem;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 .35em;margin-right:.4em}
+.fig svg text{fill:var(--fg);font-family:var(--f-body);font-size:15px}
+.big{font-family:var(--f-head);font-weight:900;font-size:2.2rem;text-align:center;letter-spacing:.05em;margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.trio div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.trio b{font-family:var(--f-head);font-size:1.8rem;color:var(--accent)}
+.rules{margin:0;padding-left:1.3em}
+.rules li{margin:.25em 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;margin-top:4px;accent-color:var(--accent);flex:none}
+.done{color:var(--ok);font-weight:700}
+.tip{font-size:.9rem;color:var(--muted)}
+kbd{font-family:var(--f-head);background:var(--accent-soft);padding:0 .4em;border-radius:4px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>数学b 図形ドリル</h1>
+  <p>期末テスト 12/4（金）8:55〜　目標 <span class="goal">計算なしで30点以上</span></p>
+</header>
+
+<nav role="tablist" id="tabs">
+  <button role="tab" data-t="yogo">① 用語</button>
+  <button role="tab" data-t="maru">② ○×</button>
+  <button role="tab" data-t="anki">③ 1:2:3と回転体</button>
+  <button role="tab" data-t="en">④ 円と円錐の5パターン</button>
+  <button role="tab" data-t="honban">⑤ 本番の作戦</button>
+  <button role="tab" data-t="kekka">⑥ 結果</button>
+</nav>
+
+<main id="view"></main>
+</div>
+
+<script>
+(function(){
+const store={get(k,d){try{const v=localStorage.getItem('mb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('mb_'+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- 説明の図 ---------- */
+const PT=(cx,cy,r,d)=>[+(cx+r*Math.cos(d*Math.PI/180)).toFixed(1),+(cy-r*Math.sin(d*Math.PI/180)).toFixed(1)];
+const SV=(w,h,inner,label)=>`<div class="fig"><svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label||'説明の図'}">${inner}</svg></div>`;
+const TX=(x,y,s,c)=>`<text x="${x}" y="${y}"${c?` class="${c}"`:''}>${s}</text>`;
+const sector=(cx,cy,r,a1,a2,cls)=>{const [x1,y1]=PT(cx,cy,r,a1),[x2,y2]=PT(cx,cy,r,a2);const lg=((a2-a1+360)%360)>180?1:0;return `<path class="${cls}" d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${lg} 0 ${x2},${y2} Z"/>`};
+const arc=(cx,cy,r,a1,a2,cls)=>{const [x1,y1]=PT(cx,cy,r,a1),[x2,y2]=PT(cx,cy,r,a2);const lg=((a2-a1+360)%360)>180?1:0;return `<path class="${cls}" d="M${x1},${y1} A${r},${r} 0 ${lg} 0 ${x2},${y2}"/>`};
+const SOLID={
+ '円柱':`<rect class="f" x="70" y="30" width="100" height="100" style="stroke:none"/><line class="s" x1="70" y1="30" x2="70" y2="130"/><line class="s" x1="170" y1="30" x2="170" y2="130"/><ellipse class="f" cx="120" cy="30" rx="50" ry="12"/><path class="s" d="M70,130 A50,12 0 0 0 170,130"/>`,
+ '円錐':`<polygon class="f" points="120,22 65,130 175,130" style="stroke:none"/><line class="s" x1="120" y1="22" x2="65" y2="130"/><line class="s" x1="120" y1="22" x2="175" y2="130"/><path class="s" d="M65,130 A55,13 0 0 0 175,130"/><path class="s dash" d="M65,130 A55,13 0 0 1 175,130"/>`,
+ '球':`<circle class="f" cx="120" cy="80" r="55"/><path class="s" d="M65,80 A55,12 0 0 0 175,80"/><path class="s dash" d="M65,80 A55,12 0 0 1 175,80"/>`,
+ '真ん中に穴のあいた円柱':`<rect class="f" x="60" y="30" width="120" height="100" style="stroke:none"/><line class="s" x1="60" y1="30" x2="60" y2="130"/><line class="s" x1="180" y1="30" x2="180" y2="130"/><ellipse class="f" cx="120" cy="30" rx="60" ry="14"/><ellipse cx="120" cy="30" rx="24" ry="6" style="fill:var(--paper);stroke:var(--fg);stroke-width:2.5"/><path class="s" d="M60,130 A60,14 0 0 0 180,130"/>`,
+ '円錐台':`<polygon class="f" points="95,40 145,40 180,130 60,130" style="stroke:none"/><line class="s" x1="95" y1="40" x2="60" y2="130"/><line class="s" x1="145" y1="40" x2="180" y2="130"/><ellipse class="f" cx="120" cy="40" rx="25" ry="7"/><path class="s" d="M60,130 A60,14 0 0 0 180,130"/><path class="s dash" d="M60,130 A60,14 0 0 1 180,130"/>`,
+ '半球':`<path class="f" d="M62,125 A58,58 0 0 1 178,125 Z" style="stroke:none"/><path class="s" d="M62,125 A58,58 0 0 1 178,125"/><ellipse class="s" cx="120" cy="125" rx="58" ry="13"/>`
+};
+const FIG={
+ koGen(focus){const c=[120,88],r=62,[x1,y1]=PT(c[0],c[1],r,25),[x2,y2]=PT(c[0],c[1],r,125);
+  return SV(240,185,`<circle class="s" cx="${c[0]}" cy="${c[1]}" r="${r}"/>${arc(c[0],c[1],r,25,125,'hl')}<line class="hl2" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>
+   <circle cx="${x1}" cy="${y1}" r="4" class="dot"/><circle cx="${x2}" cy="${y2}" r="4" class="dot"/>
+   ${TX(100,16,'弧（曲がった線）','tr')}${TX(112,82,'弦','tb')}${TX(20,180,focus==='ko'?'赤い曲がった線が「弧」':'青いまっすぐな線が「弦」','b')}`,'弧と弦');},
+ sec(mode){const c=[110,130],r=95;
+  return SV(240,185,`${sector(c[0],c[1],r,30,110,'f')}${mode==='chushin'?arc(c[0],c[1],24,30,110,'hl'):arc(c[0],c[1],r,30,110,'hl')}
+   ${mode==='chushin'?TX(116,152,'中心角','tr'):TX(150,30,'弧','tr')}${TX(150,112,'半径')}${TX(48,90,'半径')}
+   ${TX(10,178,mode==='chushin'?'2本の半径がつくる角が「中心角」':'2本の半径と弧で囲んだ形が「扇形」','b')}`,'おうぎ形');},
+ circleR(mode){const t={hankei:'中心から円周までが「半径」',chokkei:'直径 ＝ 半径 2本分 ＝ 半径 × 2',enshu:'円周 ÷ 直径 ＝ π（約3.14）'}[mode];
+  return SV(240,175,`<circle class="${mode==='enshu'?'hl':'s'}" cx="120" cy="80" r="60" style="fill:var(--accent-soft)"/>
+   ${mode==='hankei'?'<line class="hl" x1="120" y1="80" x2="180" y2="80"/>'+TX(132,72,'半径','tr'):''}
+   ${mode==='chokkei'?'<line class="hl" x1="60" y1="80" x2="120" y2="80"/><line class="hl2" x1="120" y1="80" x2="180" y2="80"/>'+TX(72,72,'半径','tr')+TX(132,72,'半径','tb'):''}
+   ${mode==='enshu'?'<line class="hl2" x1="60" y1="80" x2="180" y2="80"/>'+TX(102,72,'直径','tb')+TX(150,18,'円周','tr'):''}
+   <circle cx="120" cy="80" r="3.5" class="dot"/>${TX(14,170,t,'b')}`,'円');},
+ cone(){return SV(240,190,`${SOLID['円錐']}<line class="s dash" x1="120" y1="22" x2="120" y2="130"/><line class="s dash" x1="120" y1="130" x2="175" y2="130"/>
+   <line class="hl" x1="120" y1="22" x2="175" y2="130"/>${TX(156,70,'母線','tr')}${TX(124,95,'高さ','tb')}${TX(130,150,'半径')}
+   ${TX(4,182,'ななめの母線は、高さ・半径より長い','b')}`,'円錐の母線');},
+ coneNet(){return SV(240,175,`${sector(80,85,70,-60,60,'f')}<line class="hl" x1="80" y1="85" x2="150" y2="85"/>${TX(96,78,'母線','tr')}
+   <circle class="f" cx="186" cy="85" r="26"/><line class="hl2" x1="186" y1="85" x2="212" y2="85"/>${TX(170,128,'底面の半径','tb')}
+   ${TX(4,168,'おうぎ形の半径（母線）＞ 底面の半径'.replace('おうぎ形の半径（母線）','母線'),'b')}`,'円錐の展開図');},
+ prism(mode){return SV(240,190,`<polygon class="f" points="120,140 200,110 155,50 75,80" style="stroke:none"/>
+   <polygon class="hf" points="30,140 120,140 75,80"/><polygon class="s dash" points="110,110 200,110 155,50" style="stroke:var(--ng)"/>
+   <line class="s dash" x1="30" y1="140" x2="110" y2="110"/><line class="s" x1="120" y1="140" x2="200" y2="110"/><line class="s" x1="75" y1="80" x2="155" y2="50"/>
+   ${TX(55,128,'底面','tr')}${TX(176,128,'底面','tr')}${TX(84,106,'側面','tb')}
+   ${TX(4,180,mode==='men'?'底面2つ ＋ 側面3つ ＝ 面は5つ':'三角形が底面、まわりが側面','b')}`,'三角柱');},
+ cube(){return SV(240,195,`<polygon class="f" points="40,60 120,60 160,30 80,30"/><polygon class="f" points="120,60 160,30 160,110 120,140"/><rect class="f" x="40" y="60" width="80" height="80"/>
+   <polygon class="hf" points="40,140 120,140 160,110 80,110" style="opacity:.85"/>${TX(50,164,'底面＝正方形','tr')}
+   ${TX(4,188,'底面が正方形の四角柱 ＝ 正四角柱','b')}`,'立方体');},
+ pyramid(mode){const v=[[40,140],[150,140],[195,110],[85,110],[118,25]];
+  return SV(240,195,`<polygon class="hf" points="40,140 150,140 195,110 85,110"/>
+   <line class="s" x1="118" y1="25" x2="40" y2="140"/><line class="s" x1="118" y1="25" x2="150" y2="140"/><line class="s" x1="118" y1="25" x2="195" y2="110"/><line class="s dash" x1="118" y1="25" x2="85" y2="110"/>
+   ${mode==='ten'?v.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" class="dotr"/>`+TX(p[0]+8,p[1]-6,i+1,'tr')).join(''):TX(100,132,'底面','tr')}
+   ${TX(4,186,mode==='ten'?'底面4つ ＋ てっぺん1つ ＝ 5つ':mode==='ta'?'平らな面だけの立体 → 多面体':'底面は正方形、側面は同じ形4つ','b')}`,'四角錐');},
+ sphereCut(){return SV(240,180,`<circle class="f" cx="120" cy="85" r="60"/><ellipse class="hl" cx="120" cy="55" rx="52" ry="9"/><ellipse class="hl2" cx="120" cy="112" rx="47" ry="8"/>
+   <path class="s dash" d="M60,85 A60,12 0 0 1 180,85"/>${TX(4,172,'どこで切っても、切り口は円','b')}`,'球の切り口');},
+ cylNet(){return SV(240,190,`<rect class="f" x="30" y="55" width="180" height="75"/><circle class="hf" cx="120" cy="31" r="24"/><circle class="hf" cx="120" cy="154" r="24"/>
+   ${TX(80,98,'側面＝長方形','tb')}${TX(150,36,'底面','tr')}<line class="hl2" x1="30" y1="130" x2="210" y2="130"/>
+   ${TX(4,186,'長方形の横の長さ ＝ 底面の円周','b')}`,'円柱の展開図');},
+ scale(){return SV(240,190,`<circle class="f" cx="55" cy="95" r="26"/><rect class="hf" x="55" y="69" width="26" height="26"/>${TX(32,140,'半径 1')}
+   <circle class="f" cx="165" cy="95" r="52"/><rect class="hf" x="165" y="43" width="52" height="52"/><line class="s" x1="191" y1="43" x2="191" y2="95"/><line class="s" x1="165" y1="69" x2="217" y2="69"/>${TX(190,165,'半径 2')}
+   ${TX(4,18,'正方形（半径×半径）が 1こ → 4こ','b')}${TX(4,186,'面積は4倍。円周（まわり）は2倍。','b')}`,'半径2倍のとき');},
+ thirds(){return SV(240,175,`<polygon class="f" points="60,30 20,130 100,130"/><path class="s" d="M20,130 A40,10 0 0 0 100,130"/>
+   <rect class="f" x="140" y="30" width="80" height="100"/><line class="hl2" x1="140" y1="63" x2="220" y2="63"/><line class="hl2" x1="140" y1="97" x2="220" y2="97"/>
+   ${TX(168,52,'1杯','tb')}${TX(168,85,'2杯','tb')}${TX(168,119,'3杯','tb')}${TX(110,90,'→')}
+   ${TX(4,168,'3杯でいっぱい → 錐は柱の 1/3','b')}`,'錐は柱の3分の1');},
+ arcProp(){return SV(240,170,`${sector(60,110,60,30,90,'f')}${arc(60,110,60,30,90,'hl')}${TX(40,130,'60°')}
+   ${sector(170,110,60,30,150,'f')}${arc(170,110,60,30,150,'hl')}${TX(155,130,'120°')}
+   ${TX(4,164,'中心角が2倍 → 弧の長さも2倍','b')}`,'弧は中心角に比例');},
+ half(){return SV(240,150,`${sector(120,110,80,0,180,'f')}${arc(120,110,24,0,180,'hl')}${TX(102,78,'180°','tr')}
+   ${TX(4,145,'中心角180°＝360°の半分 → 半円','b')}`,'半円');},
+ ratio(){return SV(240,165,`<polygon class="f" points="40,25 8,120 72,120"/>${TX(34,145,'1','tb')}<circle class="f" cx="120" cy="72" r="45"/>${TX(115,145,'2','tb')}<rect class="f" x="170" y="25" width="64" height="95"/>${TX(196,145,'3','tb')}
+   ${TX(4,162,'球(2)は円柱(3)より小さい','b')}`,'1:2:3');},
+ before(it){return SV(320,170,`<g transform="translate(0,10) scale(.8)"><line class="ax" x1="60" y1="5" x2="60" y2="145"/>${it.svg}</g>${TX(10,166,'回す前')}<path class="s" d="M128,85 L162,85 M154,78 L162,85 L154,92"/>${TX(124,72,'1回転')}<g transform="translate(150,10) scale(.8)"><line class="ax" x1="120" y1="5" x2="120" y2="155"/>${SOLID[it.a]}</g>${TX(200,166,'できる立体','b')}`,'回す前とできる立体');},
+ rotate(k){return SV(240,175,`<line class="ax" x1="120" y1="5" x2="120" y2="155"/>${SOLID[k]}${TX(4,170,'できる立体：'+k,'b')}`,k);}
+};
+
+/* ---------- データ ---------- */
+const NOTE={"孤": "「孤」は子へん。「孤独（こどく）」の字で、円とは関係ありません。", "狐": "「狐」はけものへん。「きつね」という字です。", "弦": "「弦」は円周上の2点を結ぶまっすぐな線のことです。", "弧": "「弧」は円周の一部の曲がった線のことです。", "玄": "「玄」だけでは弓へんがなく、別の字になります。", "絃": "「絃」は糸へんで、楽器の糸のこと。数学では使いません。", "中真角": "「真」（まこと）の字はここでは使いません。", "中心各": "「各」は「おのおの」という字。角度の字ではありません。", "頂角": "頂角は二等辺三角形のてっぺんの角のことです。", "扉形": "「扉」は「とびら」。下が「非」の別の字です。", "円形": "円形は円の形そのもののことです。", "弓形": "弓形は弧と弦で囲まれた形のこと。半径は使いません。", "毎線": "「毎」は「まいにち」の毎。上の形がちがう別の字です。", "母腺": "「腺」はにくづきで、体の部分を表す字です。", "高さ": "高さは頂点からまっすぐ下ろした線のことです。", "回点体": "「点」は「てん（・）」の字で、ころがる意味はありません。", "多面体": "多面体は平らな面だけで囲まれた立体のことです。", "球": "球は回転体の1つの例で、まとめた呼び名ではありません。", "回転の柱": "「柱」は「はしら」。回すときの中心の線には使いません。", "母線": "母線は円錐のななめの線のことです。", "対称の軸": "対称の軸は、図形を折って重ねるときの線のことです。", "転開図": "「転」は「ころがる」という字。広げる意味はありません。", "見取り図": "見取り図は見たままの立体の絵のことです。", "投影図": "投影図は正面と真上から見た図のことです。", "見取図形": "「見取図形」という言葉はありません。", "展開図": "展開図は立体を切り開いて広げた図のことです。", "平面図": "平面図は真上から見た図のことです。", "低面": "「低」はにんべんで「ひくい」という字です。", "側面": "側面は底面のまわりにある面のことです。", "正面": "正面は前から見た面のこと。立体の面の名前ではありません。", "測面": "「測」はさんずいで「はかる」という字です。", "則面": "「則」は「きまり」という字です。", "底面": "底面は柱の上と下（錐は下）の面のことです。", "正四角柱": "「柱」はとがっていない立体。この立体はとがっています。", "正四角推": "「推」はてへんで、「推理（すいり）」の字です。", "四面体": "四面体は面が4つの立体（三角錐）のことです。", "半経": "「経」はいとへんで、「経験（けいけん）」の字です。", "直径": "直径は中心を通って円のはしからはしまでの線のことです。", "半形": "「形」は「かたち」の字です。", "円週率": "「週」はしんにょうで、「1週間」の字です。", "円周卒": "「卒」は「卒業」の字です。", "円周角": "円周角は円周の上にできる角のことで、別の言葉です。", "多角形": "多角形は平面の図形で、立体ではありません。", "多面形": "「多面形」という言葉はありません。", "回転体": "回転体は回してできる立体のことです。"};
+const YOGO=[
+ {d:'円周の一部分',a:'弧',r:'こ',x:['孤','弦','狐'],fig:()=>FIG.koGen('ko'),k:'「弓へん」＋「瓜」。弓のように<b>曲がった線</b>と覚えよう。'},
+ {d:'円周上の2点を結ぶ線分（まっすぐな線）',a:'弦',r:'げん',x:['玄','弧','絃'],fig:()=>FIG.koGen('gen'),k:'「弓へん」＋「玄」。弓に<b>ピンと張ったつる</b>＝まっすぐな線。曲がった方は「弧」。'},
+ {d:'おうぎ形で、2つの半径がつくる角',a:'中心角',r:'ちゅうしんかく',x:['中真角','中心各','頂角'],fig:()=>FIG.sec('chushin'),k:'円の<b>中心</b>にできる<b>角</b>。'},
+ {d:'2つの半径と弧で囲まれた図形',a:'扇形',r:'おうぎがた',x:['扉形','円形','弓形'],fig:()=>FIG.sec('ougi'),k:'「戸」の下に「羽」。うちわや扇子（せんす）の形。'},
+ {d:'円錐の頂点と、底面の円周上の点を結ぶ線分',a:'母線',r:'ぼせん',x:['毎線','母腺','高さ'],fig:()=>FIG.cone(),k:'お母さんの「<b>母</b>」＋「線」。円錐のななめの線のこと。'},
+ {d:'平面図形を、ある直線を軸に1回転させてできる立体',a:'回転体',r:'かいてんたい',x:['回点体','多面体','球'],fig:()=>FIG.rotate('円錐'),k:'くるっと<b>回転</b>してできる立<b>体</b>。「転」は車へん（車がころがる）。'},
+ {d:'回転体をつくるときに、中心にする直線',a:'回転の軸',r:'かいてんのじく',x:['回転の柱','母線','対称の軸'],fig:()=>FIG.rotate('円柱'),k:'図の赤い点線が回転の軸。「軸」は車へん（車輪の真ん中の棒）。'},
+ {d:'立体を切り開いて、平面に広げた図',a:'展開図',r:'てんかいず',x:['転開図','見取り図','投影図'],fig:()=>FIG.cylNet(),k:'「展」は<b>広げる</b>という意味（展示・発展の展）。'},
+ {d:'立体を、見たままの形で描いた図',a:'見取り図',r:'みとりず',x:['見取図形','展開図','平面図'],fig:()=>FIG.prism(),k:'見たままを<b>写し取った</b>絵。立体っぽく見える絵が見取り図。'},
+ {d:'角柱・円柱の上下にある2つの面',a:'底面',r:'ていめん',x:['低面','側面','正面'],fig:()=>FIG.prism(),k:'「底」は<b>まだれ（广）</b>。柱は底面が上と下に2つあります。'},
+ {d:'底面のまわりにある面',a:'側面',r:'そくめん',x:['測面','則面','底面'],fig:()=>FIG.prism(),k:'「側」は<b>にんべん</b>（そば・がわ）。底面のまわりの面。'},
+ {d:'底面が正方形で、側面が4つとも同じ二等辺三角形の角錐',a:'正四角錐',r:'せいしかくすい',x:['正四角柱','正四角推','四面体'],fig:()=>FIG.pyramid('sei'),k:'「錐」は<b>金へん</b>（きり＝先がとがった道具）。とがっていれば「錐」、とがっていなければ「柱」。'},
+ {d:'円の中心と、円周上の点を結ぶ線分',a:'半径',r:'はんけい',x:['半経','直径','半形'],fig:()=>FIG.circleR('hankei'),k:'「径」は<b>ぎょうにんべん（彳）</b>。半径を2本つなぐと直径。'},
+ {d:'円周の長さ ÷ 直径。記号は π',a:'円周率',r:'えんしゅうりつ',x:['円週率','円周卒','円周角'],fig:()=>FIG.circleR('enshu'),k:'円の<b>周</b>（まわり）÷ 直径 の<b>率</b>。どんな円でも約3.14。'},
+ {d:'平面だけで囲まれた立体',a:'多面体',r:'ためんたい',x:['多角形','多面形','回転体'],fig:()=>FIG.pyramid('ta'),k:'<b>面</b>がたくさん（<b>多</b>）ある立<b>体</b>。円柱・円錐・球は曲がった面があるので多面体ではありません。'}
+];
+const MARU=[
+ {p:'立方体 ＝ 正四角柱の仲間',q:'立方体は、正四角柱でもある。',a:true,fig:()=>FIG.cube(),e:'立方体を「下の面」と「まわりの面」に分けて見ると、底面が<b>正方形</b>の四角柱です。底面が正方形の四角柱を<b>正四角柱</b>というので、立方体は正四角柱の仲間です。'},
+ {p:'母線 ＞ 底面の半径',q:'円錐の展開図で、おうぎ形の半径は底面の円の半径より長い。',a:true,fig:()=>FIG.coneNet(),e:'円錐を開くと、側面は<b>おうぎ形</b>、底面は<b>円</b>になります。おうぎ形の半径は円錐の<b>母線</b>（ななめの線）。母線は底面の半径より必ず長いので ○。'},
+ {p:'母線 ＞ 高さ（ななめが一番長い）',q:'円錐の母線は、円錐の高さより短い。',a:false,fig:()=>FIG.cone(),e:'図で、母線（赤）・高さ（青の点線）・半径で直角三角形ができます。<b>ななめの辺がいちばん長い</b>ので、母線は高さより<b>長い</b>。だから ×。'},
+ {p:'錐 ＝ 柱 × 1/3',q:'角錐の体積は、底面積と高さが同じ角柱の体積の3分の1である。',a:true,fig:()=>FIG.thirds(),e:'とがった「錐」に水を入れて、同じ底面・同じ高さの「柱」に注ぐと、<b>3杯でちょうどいっぱい</b>になります。だから錐の体積は柱の <b>1/3</b>。公式の最後に「× 1/3」がつくのはこのためです。'},
+ {p:'錐の体積には「× 1/3」がつく',q:'円錐の体積は「底面積 × 高さ」で求める。',a:false,fig:()=>FIG.thirds(),e:'「底面積 × 高さ」は<b>柱</b>（円柱・角柱）の公式。円錐は柱の 1/3 なので、<b>底面積 × 高さ × 1/3</b>。1/3 がないので ×。'},
+ {p:'円柱の側面 → 長方形',q:'円柱の展開図で、側面は長方形になる。',a:true,fig:()=>FIG.cylNet(),e:'円柱の側面は、トイレットペーパーの芯を切って開くように、<b>長方形</b>になります。長方形の横の長さは、底面の円の<b>円周</b>と同じです。'},
+ {p:'球の切り口 → いつも円',q:'球をどんな平面で切っても、切り口は円になる。',a:true,fig:()=>FIG.sphereCut(),e:'ボールをどこで切っても、切り口は<b>まるい円</b>。真ん中で切ると一番大きい円、はしっこで切ると小さい円になるだけです。'},
+ {p:'半径2倍 → 面積は 2×2＝4倍',q:'半径が2倍になると、円の面積も2倍になる。',a:false,fig:()=>FIG.scale(),e:'面積は<b>半径 × 半径</b>。半径が2倍なら <b>2 × 2 ＝ 4倍</b>。図の赤い正方形も1こから4こに増えています。2倍ではないので ×。'},
+ {p:'半径2倍 → 円周は2倍',q:'半径が2倍になると、円周も2倍になる。',a:true,fig:()=>FIG.scale(),e:'円周は <b>半径 × 2 × π</b>。半径が1回しか出てこないので、半径が2倍なら円周も<b>2倍</b>。（面積の4倍とまちがえないように）'},
+ {p:'長方形 → 円柱',q:'長方形を1つの辺を軸に1回転させると、円錐ができる。',a:false,fig:()=>FIG.rotate('円柱'),e:'長方形をくるっと回すと、上も下も同じ大きさの<b>円柱</b>（缶の形）になります。とがった円錐ができるのは<b>直角三角形</b>を回したとき。だから ×。'},
+ {p:'直角三角形 → 円錐',q:'直角三角形を、直角をはさむ辺を軸に1回転させると、円錐ができる。',a:true,fig:()=>FIG.rotate('円錐'),e:'直角三角形を回すと、てっぺんがとがって下が円の<b>円錐</b>（コーンの形）になります。'},
+ {p:'半円 → 球',q:'半円を、直径を軸に1回転させると、球ができる。',a:true,fig:()=>FIG.rotate('球'),e:'半円をまっすぐな辺（直径）を軸に回すと、まんまるの<b>球</b>になります。4分の1の円を回すと半球です。'},
+ {p:'三角柱の面 ＝ 2＋3 ＝ 5つ',q:'三角柱の面の数は6つである。',a:false,fig:()=>FIG.prism('men'),e:'三角柱は、上と下の<b>底面が2つ</b>（三角形）、まわりの<b>側面が3つ</b>（長方形）。2 ＋ 3 ＝ <b>5つ</b>なので ×。'},
+ {p:'四角錐の頂点 ＝ 4＋1 ＝ 5つ',q:'四角錐の頂点の数は5つである。',a:true,fig:()=>FIG.pyramid('ten'),e:'頂点＝とがった角の点。底面の四角形に<b>4つ</b>、てっぺんに<b>1つ</b>。4 ＋ 1 ＝ <b>5つ</b>なので ○。'},
+ {p:'正四角 ＝ 正方形',q:'正四角錐の底面は正方形である。',a:true,fig:()=>FIG.pyramid('sei'),e:'「<b>正</b>四角」は辺も角も全部同じ四角形、つまり<b>正方形</b>のこと。正四角錐は、底面が正方形で、側面が同じ二等辺三角形4つの角錐です。'},
+ {p:'弧＝曲がった線、弦＝まっすぐな線',q:'弦とは、円周の一部分のことである。',a:false,fig:()=>FIG.koGen('gen'),e:'円周の一部分（<b>曲がった線</b>）は「<b>弧</b>」。「<b>弦</b>」は円周上の2点を結ぶ<b>まっすぐな線</b>。説明が弧のものなので ×。'},
+ {p:'中心角2倍 → 弧も2倍',q:'おうぎ形の弧の長さは、中心角の大きさに比例する。',a:true,fig:()=>FIG.arcProp(),e:'中心角が60°から120°（2倍）になると、弧の長さも<b>2倍</b>。中心角が3倍なら弧も3倍。これを「比例する」といいます。'},
+ {p:'180° ＝ 半円',q:'中心角が180°のおうぎ形は、半円である。',a:true,fig:()=>FIG.half(),e:'円をぐるっと1周すると360°。その<b>半分の180°</b>のおうぎ形は、ちょうど<b>半円</b>です。'},
+ {p:'直径 ＝ 半径 × 2',q:'円の直径は、半径の2倍である。',a:true,fig:()=>FIG.circleR('chokkei'),e:'直径は、中心を通って円のはしからはしまでの線。<b>半径を2本</b>つなげた長さなので、直径 ＝ 半径 × 2。'},
+ {p:'円錐1：球2：円柱3',q:'同じ半径・同じ高さのとき、球の体積は円柱の体積より大きい。',a:false,fig:()=>FIG.ratio(),e:'円錐：球：円柱 ＝ <b>1：2：3</b>。球は2、円柱は3なので、球のほうが<b>小さい</b>（円柱の 2/3）。だから ×。'}
+];
+// 回転体の図（左にある赤い点線が軸）
+const KAITEN=[
+ {a:'円柱',l:'軸にくっついた長方形を回すと？',svg:'<rect class="f" x="60" y="20" width="70" height="110"/>',e:'<b>長方形</b>を回すと、上と下が同じ大きさの円の<b>円柱</b>（缶の形）。'},
+ {a:'円錐',l:'直角三角形を回すと？',svg:'<polygon class="f" points="60,20 60,130 140,130"/>',e:'<b>直角三角形</b>を回すと、てっぺんがとがった<b>円錐</b>（コーンの形）。'},
+ {a:'球',l:'半円を回すと？',svg:'<path class="f" d="M60,20 A55,55 0 0 1 60,130 Z"/>',e:'<b>半円</b>を回すと、まんまるの<b>球</b>。'},
+ {a:'真ん中に穴のあいた円柱',l:'軸からはなれた長方形を回すと？',svg:'<rect class="f" x="95" y="30" width="55" height="90"/>',e:'長方形が軸から<b>はなれている</b>ので、軸のまわりにすき間ができて、<b>真ん中に穴があいた</b>円柱（ちくわの形）になります。'},
+ {a:'円錐台',l:'台形を回すと？',svg:'<polygon class="f" points="60,30 100,30 140,130 60,130"/>',e:'<b>台形</b>を回すと、円錐のとがった先を切り取った形（<b>円錐台</b>、プリンやバケツの形）。'},
+ {a:'半球',l:'4分の1の円を回すと？',svg:'<path class="f" d="M60,40 L60,130 L145,130 A85,90 0 0 0 60,40 Z" transform="translate(0,-5)"/>',e:'<b>4分の1の円</b>を回すと、球を半分にした<b>半球</b>（おわんの形）。'}
+];
+const KAITEN_OPTS=['円柱','円錐','球','真ん中に穴のあいた円柱','円錐台','半球'];
+
+/* ---------- 結果の記録 ---------- */
+const SEC=[['yogo','① 用語'],['maru','② ○×'],['an','③ 1:2:3・回転体'],['en','④ 円と円錐']];
+const grp=s=>(s==='ratio'||s==='kaiten')?'an':s;
+const secName=s=>(SEC.find(c=>c[0]===grp(s))||['',''])[1];
+const plain=s=>String(s).replace(/<[^>]+>/g,'');
+let LOG=store.get('log',null); if(!LOG||!LOG.items){LOG={start:Date.now(),items:[]};}
+function record(sec,label,ok,given,chosen){LOG.items.push({s:sec,l:plain(label),ok,g:given==null?'':String(given),c:chosen==null?'':String(chosen),t:Date.now()});store.set('log',LOG)}
+const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+const qkey=x=>x.s+'|'+String(x.l).replace(/（[^（）]*と答えた）$/,'');
+// 同じ問題を何回解いても1問として数える。点数は「その問題を最初に解いたとき」の正解。
+// ④ は、その回の15問（enSet）に入っている問題だけを数える。前の版の、終わらずに出続けた問題は数えない。
+function agg(items,enSet){const m=new Map();
+  const inSet=Array.isArray(enSet)?new Set(enSet.map(c=>plain(c.q))):null;
+  items.forEach(x=>{if(x.s==='en'&&inSet&&!inSet.has(String(x.l).replace(/（[^（）]*と答えた）$/,'')))return;const k=qkey(x);if(!m.has(k))m.set(k,{s:x.s,l:String(x.l).replace(/（[^（）]*と答えた）$/,''),first:x.ok,c:x.c,g:x.g,later:false});else if(x.ok)m.get(k).later=true;});
+  const qs=[...m.values()];
+  const st=SEC.map(([k,n])=>{const a=qs.filter(q=>grp(q.s)===k);return {k,n,tot:a.length,r:a.filter(q=>q.first).length,fix:a.filter(q=>!q.first&&q.later).length}}).filter(x=>x.tot>0);
+  return {st,T:qs.length,R:qs.filter(q=>q.first).length,ng:qs.filter(q=>!q.first)}}
+function stats(items){return agg(items,LOG.enSet).st}
+function summaryText(no,log){const its=log.items;const A=agg(its,log.enSet),st=A.st,R=A.R;
+  const last=its.length?its[its.length-1].t:Date.now();const min=Math.max(1,Math.round((last-log.start)/60000));
+  let s=`【数学b 第${no}回の結果】${hm(log.start)}〜（約${min}分）\n合計 ${R} / ${A.T} 問正解（1回目の答えで採点）\n`;
+  st.forEach(x=>{s+=`${x.n}：${x.r} / ${x.tot}（${Math.round(x.r/x.tot*100)}%）${x.fix?`　やり直しで正解 ${x.fix}問`:''}\n`});
+  const ng=A.ng;if(ng.length){s+=`まちがえた問題：\n`;ng.forEach(x=>{s+=`・[${secName(x.s)}] ${x.l}${x.g?`（${x.c?`選んだ：${x.c} → `:''}正解：${x.g}）`:''}${x.later?' → やり直しで正解':''}\n`})}
+  return s}
+function viewKekka(el){
+  const hist=store.get('hist',[]);const no=hist.length+1;const its=LOG.items;const A=agg(its,LOG.enSet),st=A.st,R=A.R;
+  const last=its.length?its[its.length-1].t:Date.now();const min=Math.max(1,Math.round((last-LOG.start)/60000));
+  const ng=A.ng;
+  el.innerHTML=`<div class="stack"><div class="card stack" id="result-card">
+   <div class="meta"><span>数学b 図形ドリル</span><span>${hm(LOG.start)}〜　約${min}分</span></div>
+   <h2>第${no}回の結果</h2>
+   ${its.length?`<p class="big">${R} / ${A.T}<span class="tip" style="font-size:1rem"> 問正解</span></p><p class="tip" style="margin:0;text-align:center">同じ問題は何回解いても1問。点数は1回目の答えで数えます。</p>
+   <table class="res"><thead><tr><th>タブ</th><th>1回目で正解</th><th>正答率</th></tr></thead><tbody>
+   ${st.map(x=>{const p=Math.round(x.r/x.tot*100);return `<tr><td>${x.n}</td><td class="num">${x.r} / ${x.tot}${x.fix?`<br><span class="tip">やり直しで＋${x.fix}</span>`:''}</td><td><div class="bar"><span style="width:${p}%;background:${p>=80?'var(--ok)':p>=50?'var(--mark)':'var(--ng)'}"></span></div><span class="num">${p}%</span></td></tr>`}).join('')}
+   </tbody></table>
+   ${ng.length?`<div class="fb ng"><b>まちがえた問題（${ng.length}問）</b><ul class="nglist">${ng.map(x=>`<li><span class="tag">${esc(secName(x.s))}</span>${esc(x.l)}${x.g?`<span class="tip">（${x.c?`選んだ：${esc(x.c)} → `:''}正解：${esc(x.g)}）</span>`:''}${x.later?'<span class="tag" style="border-color:var(--ok);color:var(--ok);margin-left:.4em">やり直しで正解</span>':''}</li>`).join('')}</ul></div>`:'<div class="fb ok"><b>まちがいなし！</b></div>'}`
+   :'<p class="lead">この回はまだ問題を解いていません。①〜④のタブで解くと、ここに結果がたまります。</p>'}
+  </div>
+  <div class="card stack"><h2>共有のしかた</h2>
+   <p class="lead" style="margin:0">上の結果をスクリーンショットするか、「結果の文章をコピー」を押して送ってください。</p>
+   <div class="row"><button class="btn" id="copy">結果の文章をコピー</button><button class="btn ghost" id="endb">この回を終えて、次の回をはじめる</button></div>
+   <div id="kmsg"></div><textarea id="ktext" readonly rows="6" hidden style="width:100%;font:inherit;font-size:.85rem;border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--paper);color:var(--fg)"></textarea>
+  </div>
+  ${hist.length?`<div class="card stack"><h2>これまでの回</h2><table class="res"><thead><tr><th>回</th><th>日時</th><th>正解</th></tr></thead><tbody>
+   ${hist.map((h,i)=>{const a=agg(h.items,h.enSet);return `<tr><td>第${i+1}回</td><td>${hm(h.start)}</td><td class="num">${a.R} / ${a.T}</td></tr>`}).join('')}</tbody></table></div>`:''}
+  </div>`;
+  const txt=summaryText(no,LOG);
+  $('#copy').onclick=()=>{const ta=$('#ktext');ta.value=txt;
+    const done=()=>{$('#kmsg').innerHTML='<div class="fb ok">コピーしました。そのまま貼りつけて送れます。</div>'};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{ta.hidden=false;ta.select();$('#kmsg').innerHTML='<div class="fb ng">自動でコピーできませんでした。下の文章を長押ししてコピーしてください。</div>'})}catch(e){ta.hidden=false;ta.select()}};
+  $('#endb').onclick=()=>{const b=$('#endb');
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='本当に終える？（もう一度押す）';return}
+    if(LOG.items.length){hist.push(LOG);store.set('hist',hist)}
+    LOG={start:Date.now(),items:[]};store.set('log',LOG);viewKekka(el)};
+}
+
+/* ---------- 共通：選択問題 ---------- */
+function choiceQuiz(el,{key,title,lead,items,render,options,check,explain,cols}){
+  let order=shuffle(items.map((_,i)=>i)),pos=0,right=0,miss=[];
+  const best=store.get(key+'_best',null);
+  function draw(){
+    if(pos>=order.length){
+      store.set(key+'_best',Math.max(right,store.get(key+'_best',0)));
+      el.innerHTML=`<div class="card stack pop"><h2>${title}　おわり</h2>
+      <p class="big">${right} / ${order.length}</p>
+      ${miss.length?`<div class="fb ng"><b>まちがえた問題</b><br>${miss.map(esc).join('<br>')}</div>`:'<div class="fb ok"><b>全問正解！</b></div>'}
+      <div class="row"><button class="btn" id="again">もう一回</button>${miss.length?'<button class="btn ghost" id="redo">まちがえた問題だけ</button>':''}</div></div>`;
+      $('#again').onclick=()=>{order=shuffle(items.map((_,i)=>i));pos=0;right=0;miss=[];draw()};
+      const r=$('#redo'); if(r) r.onclick=()=>{const idx=order.filter(i=>miss.includes(missLabel(items[i])));order=shuffle(idx);pos=0;right=0;miss=[];draw()};
+      return;
+    }
+    const it=items[order[pos]];
+    const opts=options(it);
+    el.innerHTML=`<div class="card stack pop">
+      <div class="meta"><span>${title}</span><span>${pos+1} / ${order.length}　正解 ${right}${best!=null?`　（さいこう ${best}）`:''}</span></div>
+      ${render(it)}
+      <div class="opts" style="${cols?`grid-template-columns:repeat(${cols},minmax(0,1fr))`:''}">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.html}</button>`).join('')}</div>
+      <div id="fb"></div></div>`;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(el.querySelector('.opt.ok,.opt.ng')) return;
+      const o=opts[+b.dataset.i], ok=check(it,o);
+      el.querySelectorAll('.opt').forEach((bb,i)=>{if(check(it,opts[i])) bb.classList.add('ok')});
+      if(!ok){b.classList.add('ng');miss.push(missLabel(it))} else right++;
+      record(key,missLabel(it),ok,ok?'':plain(opts.find(x=>check(it,x)).html),ok?'':plain(o.html));
+      $('#fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'正解！':'ざんねん'}</b>　${explain(it,o,ok)}</div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="next">次へ</button></div>`;
+      $('#next').focus();
+      $('#next').onclick=()=>{pos++;draw()};
+    });
+  }
+  function missLabel(it){return it.q||it.d||it.l||it.a}
+  draw();
+}
+
+/* ---------- ① 用語 ---------- */
+function viewYogo(el){
+  el.innerHTML=`<div class="stack"><div class="card stack"><h2>① 用語（テストでは約7点）</h2>
+   <p class="lead">説明を読んで、正しい漢字を選びます。テストでは漢字で書くので、選んだあとに紙に1回書いてみましょう。にている字に注意。</p></div><div id="qz"></div></div>`;
+  choiceQuiz($('#qz'),{key:'yogo',title:'用語',items:YOGO,
+    render:it=>`<p class="q">${esc(it.d)}</p>`,
+    options:it=>shuffle([{html:esc(it.a),v:it.a},...it.x.map(x=>({html:esc(x),v:x}))]),
+    check:(it,o)=>o.v===it.a,
+    explain:(it,o,ok)=>`答えは <b class="kanji">${esc(it.a)}</b>（${esc(it.r)}）${!ok?`<div class="point ng">あなたの答え「${esc(o.v)}」 ✕<br>${NOTE[o.v]||''}</div>`:''}<div class="point">覚え方：${it.k}</div>${it.fig()}<p class="tip" style="margin:0">✎ 紙に「${esc(it.a)}」を1回書いてみよう。</p>`});
+}
+
+/* ---------- ② ○× ---------- */
+function viewMaru(el){
+  el.innerHTML=`<div class="stack"><div class="card stack"><h2>② ○×（テストでは約10点）</h2>
+   <p class="lead">本番で分からなくても、必ず○か×を書くこと。空欄は0点、書けば半分は当たります。</p></div><div id="qz"></div></div>`;
+  choiceQuiz($('#qz'),{key:'maru',title:'○×',items:MARU,cols:2,
+    render:it=>`<p class="q">${esc(it.q)}</p>`,
+    options:()=>[{html:'<span class="maru">○</span>',v:true},{html:'<span class="maru">×</span>',v:false}],
+    check:(it,o)=>o.v===it.a,
+    explain:(it,o,ok)=>`答えは <b class="kanji">${it.a?'○':'×'}</b><br>${it.e}${it.fig()}`});
+}
+
+/* ---------- ③ 1:2:3 と回転体 ---------- */
+function viewAnki(el){
+  el.innerHTML=`<div class="stack">
+  <div class="card stack"><h2>③-1 円錐：球：円柱 の体積の比（約4点）</h2>
+   <div class="fig"><svg viewBox="0 0 360 150" width="360" role="img" aria-label="同じはばと高さの円錐、球、円柱">
+     <polygon class="f" points="60,20 15,130 105,130"/><ellipse class="s" cx="60" cy="130" rx="45" ry="9"/>
+     <circle class="f" cx="180" cy="75" r="55"/><ellipse class="s" cx="180" cy="75" rx="55" ry="10" style="stroke-dasharray:4 4"/>
+     <rect class="f" x="255" y="20" width="90" height="110"/><ellipse class="s" cx="300" cy="20" rx="45" ry="9"/><ellipse class="s" cx="300" cy="130" rx="45" ry="9"/>
+   </svg></div>
+   <div class="trio"><div>円錐<b>1</b></div><div>球<b>2</b></div><div>円柱<b>3</b></div></div>
+   <p class="big">1 ： 2 ： 3</p>
+   <p class="tip">とがった円錐がいちばん小さくて 1、円柱がいちばん大きくて 3。はばと高さが同じとき、円錐は円柱の 1/3、球は円柱の 2/3。</p>
+   <div id="ratio"></div>
+  </div>
+  <div class="card stack"><h2>③-2 回転体：どんな立体になる？</h2>
+   <p class="lead">赤い点線が「回転の軸」。色のついた図形をくるっと1回転させると、どんな立体になるか選びます。</p></div>
+  <div id="qz"></div></div>`;
+  const R=$('#ratio');
+  const rq=[{q:'円錐：球：円柱 ＝ ？',o:['1：2：3','1：3：2','3：2：1','2：1：3'],a:'1：2：3'},
+            {q:'円柱は円錐の何倍？',o:['2倍','3倍','1/3倍','4倍'],a:'3倍'},
+            {q:'円錐は円柱の何分の何？',o:['1/2','1/3','2/3','1/4'],a:'1/3'}];
+  let k=0;
+  function dr(){const it=rq[k%rq.length];
+    R.innerHTML=`<p class="q">練習：${it.q}</p><div class="opts">${it.o.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="rfb"></div>`;
+    R.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(R.querySelector('.ok,.ng'))return;
+      const ok=b.textContent===it.a; record('ratio',it.q,ok,ok?'':it.a,ok?'':b.textContent); R.querySelectorAll('.opt').forEach(bb=>{if(bb.textContent===it.a)bb.classList.add('ok')}); if(!ok)b.classList.add('ng');
+      $('#rfb').innerHTML=`<div class="fb ${ok?'ok':'ng'}" style="margin-top:8px"><b>${ok?'正解！':'答えは '+it.a}</b><br>円錐を1とすると、球は2、円柱は3。円錐の水3杯で円柱がいっぱいになります。${FIG.ratio()}</div><div class="row" style="margin-top:8px"><button class="btn ghost" id="rn">次の練習</button></div>`;
+      $('#rn').onclick=()=>{k++;dr()};});}
+  dr();
+  choiceQuiz($('#qz'),{key:'kaiten',title:'回転体',items:KAITEN,
+    render:it=>`<div class="fig"><svg viewBox="0 0 200 150" width="220" role="img" aria-label="回転させる図形"><line class="ax" x1="60" y1="5" x2="60" y2="145"/>${it.svg}<text x="66" y="146">軸</text></svg></div>`,
+    options:it=>shuffle([it.a,...shuffle(KAITEN_OPTS.filter(o=>o!==it.a)).slice(0,3)]).map(o=>({html:esc(o),v:o})),
+    check:(it,o)=>o.v===it.a,
+    explain:(it,o,ok)=>`答えは <b>${esc(it.a)}</b>${!ok?`<div class="point ng">あなたの答え「${esc(o.v)}」は、${({'円柱':'長方形を回したとき','円錐':'直角三角形を回したとき','球':'半円を回したとき','真ん中に穴のあいた円柱':'軸からはなれた長方形を回したとき','円錐台':'台形を回したとき','半球':'4分の1の円を回したとき'})[o.v]}にできる立体です。</div>`:'<br>'}${it.e}${FIG.before(it)}`});
+}
+
+/* ---------- ④ 円と円錐の5パターン ---------- */
+const STEPS=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+function genEn(t){
+  if(t==null)t=rnd(0,6);
+  if(t===6){const r=rnd(2,6),m=rnd(r+1,9);return {kd:'cone',P:{m,r},tag:'円錐の側面積（先生のまとめ★）',q:`母線 ${m}cm、底面の半径 ${r}cm の円錐の<b>側面積</b>`,a:m*r,unit:'cm²',fig:cone(m,r),
+    hint:'母線 × 半径 に π をつける',
+    h:STEPS([`円錐の側面を開くと<b>おうぎ形</b>になります（下の図）。`,`おうぎ形の面積は、先生のまとめの★で<br><b>母線 × 底面の半径 × π</b>`,`数字を入れる：${m} × ${r} ＝ <b>${m*r}</b>`,`π をつけて <b>${m*r}π cm²</b>`]),
+    ex:SV(240,175,`${sector(80,85,70,-60,60,'f')}<line class="hl" x1="80" y1="85" x2="150" y2="85"/>${TX(92,78,'母線 '+m,'tr')}<circle class="hf" cx="186" cy="85" r="26"/><line class="hl2" x1="186" y1="85" x2="212" y2="85"/>${TX(165,130,'半径 '+r,'tb')}${TX(4,168,'色のついたおうぎ形が側面','b')}`)}}
+  if(t===0){const d=rnd(2,20);return {kd:'cd',P:{d},tag:'円周（直径から）',q:`直径 ${d}cm の円の<b>円周</b>`,a:d,unit:'cm',fig:circ('直径',d,true),
+    hint:'直径が書いてあれば、その数に π をつけるだけ',
+    h:STEPS([`円周は、円の<b>まわりの長さ</b>（下の図の赤い線）。`,`公式は <b>円周 ＝ 直径 × π</b>（先生のまとめ）`,`直径が ${d} なので、${d} × π ＝ <b>${d}π</b>`,`計算はなし！ 答え：<b>${d}π cm</b>`]),
+    ex:SV(240,160,`<circle class="hl" cx="120" cy="75" r="58" style="fill:var(--accent-soft)"/><line class="hl2" x1="62" y1="75" x2="178" y2="75"/>${TX(96,67,'直径 '+d,'tb')}${TX(150,14,'円周','tr')}${TX(4,155,'赤いまわりの長さ ＝ 直径 × π','b')}`)}}
+  if(t===1){const r=rnd(1,10);return {kd:'cr',P:{r},tag:'円周（半径から）',q:`半径 ${r}cm の円の<b>円周</b>`,a:2*r,unit:'cm',fig:circ('半径',r,false),
+    hint:'半径を2倍して直径にしてから π をつける',
+    h:STEPS([`円周の公式は <b>直径 × π</b>。でも問題に書いてあるのは<b>半径</b>。`,`半径を2本つなぐと直径：${r} × 2 ＝ <b>${2*r}</b>（図の赤＋青）`,`直径 ${2*r} に π をつけて <b>${2*r}π cm</b>`]),
+    ex:SV(240,160,`<circle class="s" cx="120" cy="75" r="58" style="fill:var(--accent-soft)"/><line class="hl" x1="62" y1="75" x2="120" y2="75"/><line class="hl2" x1="120" y1="75" x2="178" y2="75"/>${TX(74,67,'半径 '+r,'tr')}${TX(130,67,'半径 '+r,'tb')}${TX(4,155,'半径 2本 ＝ 直径 '+(2*r),'b')}`)}}
+  if(t===2||t===3){const r=rnd(1,9),d=2*r,fromD=t===3;return {kd:fromD?'ad':'ar',P:{r,d},tag:fromD?'面積（直径から）':'面積（半径から）',q:`${fromD?'直径 '+d:'半径 '+r}cm の円の<b>面積</b>`,a:r*r,unit:'cm²',fig:circ(fromD?'直径':'半径',fromD?d:r,fromD),
+    hint:fromD?'直径を半分にして半径にしてから、半径 × 半径':'半径 × 半径 に π をつける',
+    h:STEPS([...(fromD?[`面積は<b>半径</b>を使います。直径を半分にする：${d} ÷ 2 ＝ <b>${r}</b>`]:[]),`公式は <b>面積 ＝ 半径 × 半径 × π</b>`,`下の図の赤い正方形（${r} × ${r}）が、円の中に約3.14こ（πこ）分入るイメージ。`,`${r} × ${r} ＝ <b>${r*r}</b>`,`π をつけて <b>${r*r}π cm²</b>`]),
+    ex:SV(240,165,`<circle class="f" cx="110" cy="85" r="62"/><rect class="hf" x="110" y="23" width="62" height="62"/><circle cx="110" cy="85" r="3.5" class="dot"/>${TX(124,58,r+'×'+r,'tr')}${TX(4,160,'半径×半径の正方形 × π ＝ 円の面積','b')}`)}}
+  if(t===4){const n=rnd(3,24);const a=n/2;return {kd:'rn',P:{n},tag:'円周から半径',q:`円周が ${n}π cm の円の<b>半径</b>`,a,unit:'cm',noPi:true,fig:'',
+    hint:'π の前の数が直径。半分にすると半径',
+    h:STEPS([`円周 ＝ 直径 × π なので、<b>π の前の数 ${n} が直径</b>。`,`半径は直径の半分：${n} ÷ 2 ＝ <b>${a}</b>`,`答え：<b>${a} cm</b>（半径には π をつけない！）`]),
+    ex:SV(240,160,`<circle class="s" cx="120" cy="75" r="58" style="fill:var(--accent-soft)"/><line class="hl2" x1="62" y1="75" x2="120" y2="75"/><line class="hl" x1="120" y1="75" x2="178" y2="75"/>${TX(70,67,'直径 '+n,'tb')}${TX(122,97,'半径 '+a,'tr')}${TX(4,155,'直径の半分が半径','b')}`)}}
+  const a=rnd(2,8)*2,b=rnd(1,6)*2;const D=a+b;
+  return {kd:'cb',P:{a,b,D},tag:'円を組み合わせた図の周',q:`大きい円の中に、直径 ${a}cm と ${b}cm の円がならんでいます。色のついた部分の<b>周の長さ</b>`,a:a+b+D,unit:'cm',fig:combo(a,b),
+    hint:'3つの円の直径を全部足して π をつける',
+    h:STEPS([`色のついた部分のまわりは、<b>大きい円</b>・<b>中くらいの円</b>・<b>小さい円</b>の3つの円周でできています（下の図の赤い線）。`,`大きい円の直径は、2つの円の直径を足したもの：${a} ＋ ${b} ＝ <b>${D}</b>`,`円周は「直径 × π」なので、3つの直径を足して π をつければOK：<br>${D} ＋ ${a} ＋ ${b} ＝ <b>${a+b+D}</b>`,`答え：<b>${a+b+D}π cm</b>`]),
+    ex:combo(a,b,true)};
+}
+function diag(c,v){const P=c.P,eq=(x)=>Math.abs(v-x)<1e-9;
+  const g='答えの数がちがいます。下の手順を1つずつ、図と見くらべてみよう。';
+  switch(c.kd){
+   case 'cd': if(eq(P.d/2))return '半分にしなくてOK！ 円周は「直径 × π」なので、直径の数をそのまま使います。'; if(eq(P.d*2))return '2倍にしなくてOK！ もう直径なので、そのまま π をつけます。'; if(eq(P.d*P.d/4))return 'それは面積の計算です。円周（まわりの長さ）は「直径 × π」。'; return g;
+   case 'cr': if(eq(P.r))return '半径のままになっています。円周は「直径 × π」なので、半径を2倍して直径にします。'; if(eq(P.r*P.r))return 'それは面積（半径×半径）の計算です。円周は「半径 × 2」。'; return g;
+   case 'ar': if(eq(P.r*2))return 'それは円周の数（半径×2）です。面積は「半径 × 半径」。'; if(eq(P.r))return '半径をもう1回かけよう。面積は「半径 × 半径」。'; return g;
+   case 'ad': if(eq(P.d*P.d))return '直径のままかけています。面積は半径を使うので、先に直径を半分にします。'; if(eq(P.d))return 'それは円周の数です。面積は「半径 × 半径」。'; if(eq(P.r))return '半径にするところまではOK！ そのあと 半径 × 半径 をしよう。'; return g;
+   case 'rn': if(eq(P.n))return 'それは直径です。半径は直径の半分なので、2でわります。'; if(eq(P.n*2))return '2倍ではなく半分！ 半径は直径より短いです。'; return g;
+   case 'cb': if(eq(P.a+P.b))return '大きい円のまわりを忘れています。大きい円の直径（'+P.D+'）も足そう。'; if(eq(P.D))return '大きい円だけになっています。中の2つの円のまわりも、色のついた部分のふちです。'; return g;
+   case 'cone': if(eq(P.m*P.m))return '母線 × 母線 になっています。正しくは 母線 × 底面の半径。'; if(eq(P.r*P.r))return 'それは底面の円の面積です。側面積は 母線 × 半径。'; if(eq(P.m*P.r*2))return '2をかけなくてOK。母線 × 半径 に π をつけるだけ。'; return g;
+  }return g}
+function cone(m,r){
+  return `<div class="fig"><svg viewBox="0 0 200 150" width="200" role="img" aria-label="円錐"><polygon class="f" points="100,15 45,125 155,125"/><ellipse class="s" cx="100" cy="125" rx="55" ry="12"/>
+  <line class="s" x1="100" y1="125" x2="155" y2="125" style="stroke-dasharray:4 4"/><text x="132" y="62">母線 ${m}</text><text x="108" y="145">半径 ${r}</text></svg></div>`;
+}
+function circ(label,n,dia){
+  return `<div class="fig"><svg viewBox="0 0 200 140" width="200" role="img" aria-label="円"><circle class="f" cx="100" cy="70" r="55"/>
+  ${dia?'<line class="s" x1="45" y1="70" x2="155" y2="70"/>':'<line class="s" x1="100" y1="70" x2="155" y2="70"/><circle cx="100" cy="70" r="3" style="fill:var(--fg)"/>'}
+  <text x="${dia?82:108}" y="62">${n}cm</text></svg></div>`;
+}
+function combo(a,b,hl){
+  const D=a+b,s=110/D,R=D*s/2,ra=a*s/2,rb=b*s/2,cx=100,cy=70,left=cx-R;
+  return `<div class="fig"><svg viewBox="0 0 200 145" width="220" role="img" aria-label="大きな円の中に2つの円">
+   <circle class="f${hl?' hlw':''}" cx="${cx}" cy="${cy}" r="${R}"/>
+   <circle cx="${left+ra}" cy="${cy}" r="${ra}" style="fill:var(--paper);stroke:${hl?'var(--ng)':'var(--fg)'};stroke-width:${hl?4:2.5}"/>
+   <circle cx="${left+2*ra+rb}" cy="${cy}" r="${rb}" style="fill:var(--paper);stroke:${hl?'var(--ng)':'var(--fg)'};stroke-width:${hl?4:2.5}"/>
+   <text x="${left+ra-14}" y="${cy+5}">${a}</text><text x="${left+2*ra+rb-9}" y="${cy+5}">${b}</text></svg></div>`;
+}
+function makeEnSet(){const ts=[];for(let k=0;k<3;k++)ts.push(rnd(0,1),rnd(2,3),4,5,6);
+  const seen=new Set(),out=[];for(const t of shuffle(ts)){let c,n=0;do{c=genEn(t);n++}while(seen.has(c.q)&&n<20);seen.add(c.q);out.push(c)}return out}
+function viewEn(el){
+  // この回の15問は固定（タブを切りかえても同じ問題）。次の回をはじめると数字が変わる
+  if(!Array.isArray(LOG.enSet)||LOG.enSet.length!==15){LOG.enSet=makeEnSet();store.set('log',LOG)}
+  let set=LOG.enSet.slice(),pos=0,right=0,miss=[];
+  el.innerHTML=`<div class="stack"><div class="card stack"><h2>④ 円と円錐の5パターン（九九1回まで）</h2>
+   <p class="lead">5パターン × 3問 ＝ 15問。答えは「数字 ＋ π」。π はもう書いてあるので、数字だけ入れます。</p>
+   <ol class="rules"><li><b>円周</b>：直径 → そのまま。半径 → ×2</li><li><b>面積</b>：半径 × 半径（直径なら先に半分）</li><li><b>円周から半径</b>：π の前の数を半分</li><li><b>組み合わせた図の周</b>：直径を全部足す</li><li><b>円錐の側面積</b>：母線 × 半径（先生のまとめの★）</li></ol></div>
+   <div id="qz"></div></div>`;
+  const Q=$('#qz');
+  function end(){
+    Q.innerHTML=`<div class="card stack pop"><h2>④ 円と円錐　おわり</h2><p class="big">${right} / ${set.length}</p>
+     ${miss.length?`<div class="fb ng"><b>まちがえた問題</b><br>${miss.map(c=>esc(plain(c.q))+'（正解：'+c.a+(c.noPi?'':'π')+' '+c.unit+'）').join('<br>')}</div>`:'<div class="fb ok"><b>全問正解！</b></div>'}
+     <div class="row"><button class="btn" id="again">同じ15問をもう一回</button>${miss.length?'<button class="btn ghost" id="redo">まちがえた問題だけ</button>':''}</div></div>`;
+    $('#again').onclick=()=>{set=shuffle(LOG.enSet);pos=0;right=0;miss=[];draw()};
+    const r=$('#redo');if(r)r.onclick=()=>{set=shuffle(miss);pos=0;right=0;miss=[];draw()};
+  }
+  function draw(){
+    if(pos>=set.length)return end();
+    const cur=set[pos];
+    Q.innerHTML=`<div class="card stack pop"><div class="meta"><span>${cur.tag}</span><span>${pos+1} / ${set.length}　正解 ${right}</span></div>
+     ${cur.fig}<p class="q">${cur.q}</p>
+     <form class="ans" id="f"><input id="en-in" inputmode="decimal" autocomplete="off" aria-label="答え">${cur.noPi?'':'<span class="pi">π</span>'}<span>${cur.unit}</span>
+     <button class="btn" type="submit">答え合わせ</button></form>
+     <div class="row"><button class="btn ghost" id="hint">ヒント</button></div><div id="fb"></div></div>`;
+    $('#en-in').focus({preventScroll:true});
+    $('#hint').onclick=()=>{$('#fb').innerHTML=`<div class="fb ok"><b>ヒント</b>　${cur.hint}</div>`};
+    $('#f').onsubmit=e=>{e.preventDefault();
+      if($('#f').querySelector('button').disabled)return;
+      const v=parseFloat(String($('#en-in').value).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));
+      if(isNaN(v))return; const why=diag(cur,v); const ok=Math.abs(v-cur.a)<1e-9; if(ok)right++; else miss.push(cur);
+      record('en',cur.q,ok,ok?'':cur.a+(cur.noPi?'':'π')+' '+cur.unit,ok?'':v+(cur.noPi?'':'π'));
+      $('#fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'正解！':'ざんねん。答えは '+cur.a+(cur.noPi?'':'π')+' '+cur.unit}</b>${!ok?`<div class="point ng">${why}</div>`:''}${cur.h}${cur.ex}</div><div class="row" style="margin-top:10px"><button class="btn" id="next">${pos+1<set.length?'次の問題':'結果を見る'}</button></div>`;
+      $('#f').querySelector('button').disabled=true; $('#en-in').disabled=true; $('#next').focus();
+      $('#next').onclick=()=>{pos++;draw()};
+    };
+  }
+  draw();
+}
+
+/* ---------- ⑤ 本番の作戦 ---------- */
+function viewHonban(el){
+  const items=['大問1 用語（漢字で書く）','大問2 ○×（全部どちらかを書く）','大問7 円錐：球：円柱＝1：2：3','大問6 回転体の見取り図を選ぶ','大問3 の円の問題（④の4パターン）','大問4 円を組み合わせた図の「周の長さ」','残りは全部「○π」で埋める'];
+  const st=store.get('honban',{});
+  el.innerHTML=`<div class="stack"><div class="card stack"><h2>⑤ 本番の作戦</h2>
+   <p class="lead">当日の朝はこのページだけ見ればOK。8:30に職員室へ。</p>
+   <h2 style="font-size:1rem">解く順番（練習でできたらチェック）</h2>
+   <div>${items.map((t,i)=>`<label class="check"><input type="checkbox" id="hb${i}" ${st[i]?'checked':''}><span>${i+1}. ${t}</span></label>`).join('')}</div>
+   </div>
+   <div class="card stack"><h2>3つのルール</h2>
+   <ol class="rules"><li><b>空欄を作らない。</b>空欄は必ず0点。</li>
+   <li><b>π をつける。</b>円・おうぎ形・球・円錐の答えは「数字＋π」。分からないときも、問題に出てくる数字を使って「○π」と書く。π は数字のあと、文字の前（例：2πr）。</li>
+   <li><b>用語は漢字で。</b>弧・弦・扇形・母線は特に注意。</li></ol></div>
+   <div class="card stack"><h2>球の公式のおぼえ方（先生のまとめより）</h2>
+   <p style="margin:0">表面積 4πr² →「<b>心配</b>（4π）<b>ある・ある</b>（r×r）」<br>体積 4/3πr³ →「<b>身</b>（3）の上に <b>心配</b>（4π）<b>ある</b>（r×r×r）<b>さ</b>」</p>
+   <p class="tip" style="margin:0">計算できなくても、公式を書いておけば部分点がもらえることがあります。</p></div>
+   <div class="card stack"><h2>単位</h2>
+   <p style="margin:0">長さ → <kbd>cm</kbd>　面積 → <kbd>cm²</kbd>　体積 → <kbd>cm³</kbd></p></div></div>`;
+  items.forEach((_,i)=>{$('#hb'+i).onchange=e=>{st[i]=e.target.checked;store.set('honban',st)}});
+}
+
+/* ---------- タブ ---------- */
+const VIEWS={yogo:viewYogo,maru:viewMaru,anki:viewAnki,en:viewEn,honban:viewHonban,kekka:viewKekka};
+function go(t){
+  if(!VIEWS[t])t='yogo';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'));
+  VIEWS[t]($('#view')); store.set('tab',t);
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+go(store.get('tab','yogo'));
+})();
+</script>
+
+<a id="apphome" href="./" aria-label="ホームにもどる">🏠 ホーム</a><style>#apphome{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9998;background:#2b2622;color:#fff8ee;font:700 15px/1 'Hiragino Sans',sans-serif;text-decoration:none;padding:12px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:.9}</style><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script></body></html>

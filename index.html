@@ -1,0 +1,333 @@
+<!doctype html><html><head><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="勉強アプリ"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#fff1dc"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中1 2学期期末テスト</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* VOICE: 明るく励ます、中学生の机の上
+   IDEA: 教室の時間割表＋黒板の学習記録
+   PICTURE: 黒板に今日の勉強時間、下に科目の色マス
+   COLOUR and TYPE: 黒板グリーンの帯＋科目色、Zen Maru Gothic
+   LAYOUT: 黒板（合計）→勉強中バー→科目マス→記録の修正→1週間 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#16181a);--ink:light-dark(#1d2321,#eef0ec);--sub:light-dark(#5b625f,#a9b0ac);--board:light-dark(#24463b,#1f3a31);--line:light-dark(#e4e1d8,#2c3130);--card:light-dark(#ffffff,#202426);--chalk:#f4f1e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic",-apple-system,"Hiragino Sans",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--board);color:var(--chalk);padding:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,40px)) max(5vw,16px) clamp(22px,3vw,34px)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:900}
+.stats{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:12px}
+.stat{border:2px solid rgba(244,241,230,.25);border-radius:16px;padding:12px 16px}
+.stat b{display:block;font-size:14px;font-weight:700;opacity:.8}
+.stat span{display:block;font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.25;white-space:nowrap}
+.stat.big span{font-size:clamp(34px,6vw,52px);line-height:1.1}
+.meter{height:10px;border-radius:99px;background:rgba(244,241,230,.18);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:#ffd66b;border-radius:99px;transition:width .3s}
+main{padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
+.run{position:sticky;top:0;z-index:5;display:none;margin:0 0 18px;background:var(--card);border:3px solid var(--c);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.run.on{display:block}
+.run .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.run .who{font-weight:900;font-size:20px;color:var(--c)}
+.run .clock{font-size:clamp(28px,5vw,40px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.run .fix{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--sub);font-size:15px;flex-wrap:wrap}
+.run input{width:5.5em;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.main{background:var(--c,#24463b);border-color:var(--c,#24463b);color:#fff}
+.btn:focus-visible,.sub:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h2{font-size:22px;margin:0 0 4px}
+.lead{margin:0 0 14px;color:var(--sub);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.sub{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;padding:18px 18px 14px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 6px 0 var(--d),0 10px 24px rgba(0,0,0,.12);transition:transform .15s ease,box-shadow .15s ease}
+.sub:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--d),0 14px 28px rgba(0,0,0,.16)}
+.sub:active{transform:translateY(3px);box-shadow:0 3px 0 var(--d)}
+.sub.done{background:repeating-linear-gradient(135deg,var(--c) 0 14px,var(--d) 14px 16px)}
+.sub.off{opacity:.55}
+.next{margin:-8px 0 16px;font-size:clamp(16px,2.4vw,19px);font-weight:700}.next b{background:#ffd66b;color:#1d2321;border-radius:8px;padding:1px 8px;margin:0 2px}
+.badge.go1{background:#ffd66b;color:#1d2321;animation:pop 1.6s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.08)}}
+.alldone{display:none;margin:0 0 16px;padding:14px 16px;border-radius:16px;background:#e3f6e8;border:2px solid #15803d;color:#14532d;font-weight:900;font-size:19px}.alldone.on{display:block}
+.wrow .t small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+@media(prefers-reduced-motion:reduce){.badge.go1{animation:none}}
+.kanji{font-size:clamp(50px,8vw,68px);font-weight:900;line-height:1}
+.name{font-size:20px;font-weight:700;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.min{font-size:15px;font-weight:700;white-space:nowrap}
+.go{font-size:14px;font-weight:700;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.badge{position:absolute;top:12px;right:12px;background:#fff;color:var(--d);font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px}
+.badge.live{background:#ffd66b;color:#1d2321}
+.badge.rest{background:rgba(255,255,255,.3);color:#fff}
+section.box{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px clamp(14px,3vw,26px)}
+.edit{display:grid;gap:8px}
+.erow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.erow:last-child{border-bottom:0}
+.erow .n{font-weight:900;color:var(--c)}
+.step{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step .v{min-width:4.5em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sq{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.tog{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--c);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tog[aria-pressed=true]{background:var(--c);color:#fff}
+.week{display:grid;gap:6px}
+.wrow{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.2em;align-items:center;gap:10px;font-size:15px}
+.wrow .d{color:var(--sub);white-space:nowrap}
+.wrow .t{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:18px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--sub)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
+.note{margin-top:20px;color:var(--sub);font-size:13px}
+#warn{margin:0 0 12px;font-weight:700;font-size:15px;border-radius:12px}#warn.ok{color:#15803d}#warn.bad{color:#1d2321;background:#fde2e1;border:2px solid #dc2626;padding:10px 14px;font-size:17px}
+.eday{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 10px}
+.tinfo{font-size:14px;font-weight:700;margin-top:8px;line-height:1.5;opacity:.95}
+#msg{min-height:1.4em;color:var(--sub);font-size:14px;margin:0 0 10px}
+#msg.hot{color:var(--ink);font-weight:900;font-size:18px;background:#ffd66b33;border:2px solid #ffd66b;border-radius:14px;padding:10px 14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.big{grid-column:1/-1}}
+@media(max-width:460px){.erow{grid-template-columns:minmax(0,1fr) auto}.erow .step{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.sub,.meter i{transition:none}.sub:hover,.sub:active{transform:none}}
+
+/* 配色 案A やわらか（2026-11-29） */
+:root{--bg:light-dark(#fffaf3,#1a1714);--board:light-dark(#fff1dc,#2a231b);--chalk:light-dark(#2b2622,#f4ede3);--line:light-dark(#efe4d4,#3a3229);--card:light-dark(#ffffff,#221e1a);--ok:light-dark(#16a34a,#4ade80);--okbg:light-dark(#e8f7ec,#15301f)}
+header{border-bottom:3px solid light-dark(#f3d9b1,#4a3b28)}.stat{border-color:light-dark(#f0d6ae,#4a3b28);background:var(--card)}.meter{background:light-dark(#f3e6d2,#3a3229)}.meter i{background:#16a34a}
+.next b{background:#e5484d;color:#fff}
+.sub{background:color-mix(in srgb,var(--c) 13%,var(--card));color:var(--ink);border:2px solid color-mix(in srgb,var(--c) 45%,var(--card));box-shadow:0 5px 0 color-mix(in srgb,var(--c) 45%,var(--card))}
+.sub:hover{box-shadow:0 8px 0 color-mix(in srgb,var(--c) 45%,var(--card))}.sub:active{box-shadow:0 2px 0 color-mix(in srgb,var(--c) 45%,var(--card))}
+.kanji,.name{color:light-dark(var(--d),color-mix(in srgb,var(--c) 55%,#fff))}.go{background:var(--c);color:#fff}
+.sub.done{background:var(--okbg);border-color:#16a34a;box-shadow:0 5px 0 light-dark(#86d19c,#166534)}.sub.done .badge{background:#16a34a;color:#fff}
+.badge.go1{background:#e5484d;color:#fff}.badge.rest{background:light-dark(#ece6dd,#3a3229);color:light-dark(#6b625a,#c9bfb3)}
+.badge.live{background:#ffd66b;color:#1d2321}
+#warn.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>中1 2学期期末テスト</h1>
+<p class="next" id="nextTest"></p>
+<div class="stats">
+ <div class="stat big"><b>今日の勉強時間</b><span id="sToday">0分</span><div class="meter"><i id="mTask" style="width:0"></i></div></div>
+ <div class="stat"><b>今日のタスク</b><span id="sTask">0 / 5</span></div>
+ <div class="stat"><b>この7日間</b><span id="sWeek">0分</span></div>
+ <div class="stat"><b>これまでの合計</b><span id="sAll">0分</span></div>
+</div>
+</div></header>
+<main><div class="wrap">
+<p id="warn" role="status"></p>
+<p id="msg"></p>
+<div class="run" id="run">
+ <div class="top"><span class="who" id="runWho"></span><span>を勉強中</span><span class="clock" id="runClock">0:00</span></div>
+ <div class="fix"><label for="runMin">記録する時間</label><input id="runMin" type="number" inputmode="numeric" min="0" max="600"><span>分（休けいした分は減らしてね）</span></div>
+ <div class="btns">
+  <button class="btn main" id="bDone" type="button">今日のタスク完了！</button>
+  <button class="btn" id="bPause" type="button">ここまで（続きはあとで）</button>
+  <button class="btn" id="bCancel" type="button">記録しない</button>
+ </div>
+</div>
+<h2>科目をえらんでスタート</h2>
+<p class="alldone" id="allDone">🎉 今日のタスクは全部完了！ おつかれさま。</p>
+<p class="lead">やる科目をタップして教材をひらこう。教材の「今日のメニュー」を全部やると、ここに ✓ が付きます。</p>
+<div class="grid" id="grid"></div>
+<section class="box" aria-labelledby="h-edit">
+ <h2 id="h-edit">記録の確認・修正</h2>
+ <label for="eday">日付</label> <select id="eday" class="eday"></select>
+ <p class="lead">計り忘れたときや、まちがえたときはここで直せます。</p>
+ <div class="edit" id="edit"></div>
+</section>
+<section class="box" aria-labelledby="h-week">
+ <h2 id="h-week">この1週間</h2>
+ <p class="lead">日ごとの勉強時間（科目別の色）</p>
+ <div class="week" id="week"></div>
+ <div class="legend" id="legend"></div>
+</section>
+<p class="note">記録はこの端末のアプリの中に保存されます。ホーム画面のアイコンから開いてください（Safariで開くと別の記録になります）。</p>
+</div></main>
+<script>
+{
+/* from/to：その科目に「今日のメニュー」がある期間（教材の計画に合わせる） */
+const S=[
+ {id:'kokugo',test:'2026-12-01',k:'国',n:'国語',c:'#e5484d',d:'#b9282d',u:'./kokugo.html',from:'2026-11-28',to:'2026-12-01'},
+ {id:'shakai',test:'2026-12-02',k:'社',n:'社会',c:'#e58a00',d:'#b36b00',u:'./shakai.html',from:'2026-11-28',to:'2026-12-02'},
+ {id:'rika',test:'2026-12-02',k:'理',n:'理科',c:'#12a594',d:'#0b7a6d',u:'./rika.html',from:'2026-11-28',to:'2026-12-01'},
+ {id:'eigo',test:'2026-12-03',k:'英',n:'英語',c:'#3b6fe0',d:'#2550b5',u:'./eigo.html',from:'2026-11-29',to:'2026-12-03'},
+ {id:'eigol',test:'2026-12-04',k:'英L',n:'英語L',c:'#8e4ec6',d:'#6b34a0',u:'./eigol.html',from:'2026-11-29',to:'2026-12-04'},
+ {id:'suugakua',test:'2026-12-01',k:'数a',n:'数学a',c:'#d6409f',d:'#a8307c',u:'./suugakua.html',from:'2026-11-28',to:'2026-11-30'},
+ {id:'suugakub',test:'2026-12-04',k:'数b',n:'数学b',c:'#7c8a2e',d:'#5c6a1a',u:'./suugakub.html',from:'2026-12-01',to:'2026-12-04'}
+];
+const SID=Object.fromEntries(S.map(s=>[s.id,s]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmt=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?(r?`${h}時間${r}分`:`${h}時間`):`${r}分`};
+const num=v=>{const n=Number(v);return Number.isFinite(n)&&n>=0?n:0};
+const testLeft=(s,k)=>{const n=Math.round((new Date(s.test+'T00:00')-new Date(k+'T00:00'))/864e5);return n>0?`テストまであと${n}日`:n===0?'今日がテスト！':'テスト終了'};
+const activeOn=k=>{const a=S.filter(s=>k>=s.from&&k<=s.to);return a.length?a:S};
+
+const LS='mai-hub-v2';
+let logs={};let run=null;let db=null;let dirty={};let canWrite=null;
+const lsLoad=()=>{try{const o=JSON.parse(localStorage.getItem(LS)||'{}');logs=o.logs||{};run=o.run||null;dirty=o.dirty||{}}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({logs,run,dirty}))}catch(e){}};
+/* 保存の状態を常に見せる（2026-11-29 追加：記録が消えた不具合の対策） */
+const warn=(t,bad)=>{const e=document.getElementById('warn');if(!e)return;e.textContent=t||'';e.className=t?(bad?'bad':'ok'):''};
+const syncState=()=>{const n=Object.keys(dirty).length;
+ if(!db)warn('✓ 記録はこの端末のアプリに保存されています',false);
+ else if(canWrite===false)warn('⚠ このアカウントでは記録を保存できません（見るだけの権限です）。保護者のアカウントで開いてください。',true);
+ else if(n)warn('⚠ まだ保存できていない記録が '+n+' 日分あります。通信がつながると自動で保存します。',true);
+ else warn('✓ 記録はクラウドに保存されています',false)};
+const flush=async()=>{if(!db)return;for(const k of Object.keys(dirty)){try{await db.doc('log/'+k).set(logs[k]||{});delete dirty[k];canWrite=true;lsSave()}catch(e){if(e&&e.code==='invalid_argument')canWrite=false}}syncState()};
+const msg=(t,hot)=>{const e=document.getElementById('msg');e.textContent=t;e.classList.toggle('hot',!!hot&&!!t)};
+
+const dayOf=k=>{const raw=logs[k]||{};const o={};for(const s of S){const v=raw[s.id]||{};o[s.id]={min:num(v.min),done:v.done===true};if(v.pm===true)o[s.id].pm=true;if(typeof v.tok==='string')o[s.id].tok=v.tok;if(typeof v.tokpm==='string')o[s.id].tokpm=v.tokpm}return o};
+const saveDay=async(k,day)=>{
+ logs[k]=day;dirty[k]=1;lsSave();render();await flush();
+};
+const saveRun=async r=>{
+ run=r;lsSave();render();
+ if(db){try{await db.doc('state/run').set(r?{id:r.id,start:r.start}:{id:null})}catch(e){msg('保存できませんでした。通信を確認してね。')}}
+};
+
+const staleRun=()=>{if(run&&(dkey(run.start)!==dkey(Date.now())||Date.now()-run.start>3*36e5)){saveRun(null);return true}return false};
+const elapsedMin=()=>run?Math.max(0,(Date.now()-run.start)/60000):0;
+const finish=async markDone=>{
+ if(!run)return;
+ const k=dkey(run.start);const day=dayOf(k);
+ const inp=document.getElementById('runMin');
+ let m=Math.min(600,num(inp.value!==''?inp.value:Math.round(elapsedMin())));
+ day[run.id].min+=m;if(markDone)day[run.id].done=true;
+ const r=run;await saveRun(null);await saveDay(k,day);
+ msg(markDone?`${SID[r.id].n}のタスク完了！ ${fmt(m)}記録しました。`:`${SID[r.id].n}を${fmt(m)}記録しました。`);
+};
+
+/* ---- 教材から届く「今日のタスク完了」（URLの #done=科目&min=分&d=日付&t=番号） ---- */
+const readIncoming=()=>{
+ for(const src of [location.hash,location.search]){
+  const q=new URLSearchParams(String(src||'').replace(/^[#?]/,''));
+  const id=q.get('done');if(!id||!SID[id])continue;
+  const d=q.get('d')||'';const t=q.get('t')||'';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{1,16}$/.test(t))continue;
+  return {id,d,t,part:q.get('part')==='pm'?'pm':'',min:Math.min(600,num(q.get('min')))};
+ }
+ return null;
+};
+let pending=readIncoming();let ready=false;
+const clearIncoming=()=>{try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+const applyIncoming=async()=>{
+ if(!pending||!ready)return;const p=pending;pending=null;
+ const day=dayOf(p.d);const cur=day[p.id];
+ if(cur.tok===p.t||cur.tokpm===p.t){clearIncoming();return}
+ let add=0;
+ if(run&&run.id===p.id){add=Math.min(600,Math.round(elapsedMin()));await saveRun(null)}
+ const m=Math.max(cur.min+add,Math.round(p.min));
+ if(p.part==='pm'){day[p.id]=Object.assign({},cur,{min:m,pm:true,tokpm:p.t})}
+ else day[p.id]=Object.assign({},cur,{min:m,done:true,tok:p.t});
+ await saveDay(p.d,day);clearIncoming();
+ msg(p.part==='pm'?`${SID[p.id].n}の午後の分が完了！ 勉強時間 ${fmt(m)} を記録しました。夜の分もがんばろう。`:`${SID[p.id].n}の今日のタスク完了！ 勉強時間 ${fmt(m)} を記録しました。`,true);
+};
+window.addEventListener('hashchange',()=>{const p=readIncoming();if(p){pending=p;applyIncoming()}});
+
+const grid=document.getElementById('grid'),edit=document.getElementById('edit'),week=document.getElementById('week');
+let editKey=null;const ek=()=>editKey||dkey(Date.now());
+document.getElementById('eday').addEventListener('change',e=>{editKey=e.target.value===dkey(Date.now())?null:e.target.value;render()});
+const render=()=>{
+ const tk=dkey(Date.now());const today=dayOf(tk);const act=activeOn(tk);const isAct=id=>act.some(s=>s.id===id);
+ const tMin=S.reduce((a,s)=>a+today[s.id].min,0);
+ const tDone=act.filter(s=>today[s.id].done).length;
+ let wMin=0;const days=[];
+ for(let i=6;i>=0;i--){const t=Date.now()-i*864e5;const k=dkey(t);const d=dayOf(k);const sum=S.reduce((a,s)=>a+d[s.id].min,0);wMin+=sum;days.push({k,t,d,sum})}
+ let all=0;for(const k in logs){const d=dayOf(k);all+=S.reduce((a,s)=>a+d[s.id].min,0)}
+ document.getElementById('sToday').textContent=fmt(tMin);
+ document.getElementById('sTask').textContent=tDone===act.length?'全部完了！':`${tDone} / ${act.length}`;
+ document.getElementById('mTask').style.width=(tDone/act.length*100)+'%';
+ document.getElementById('sWeek').textContent=fmt(wMin);
+ document.getElementById('sAll').textContent=fmt(all);
+
+ const rank=s=>{const t=today[s.id];if(!isAct(s.id)&&!t.done)return 2;return t.done?1:0};
+ const order=S.slice().sort((a,b)=>rank(a)-rank(b)||a.test.localeCompare(b.test));
+ const pm=new Date().getHours()>=12;const nxt=order.find(s=>rank(s)===0&&!(pm&&s.test===tk))||order.find(s=>rank(s)===0);
+ document.getElementById('allDone').classList.toggle('on',act.length>0&&tDone===act.length&&act.some(s=>tk<=s.to));
+ {const up=S.filter(s=>s.test>tk||(s.test===tk&&!pm)).sort((a,b)=>a.test.localeCompare(b.test));const el=document.getElementById('nextTest');
+  if(!up.length)el.textContent='テストはすべて終わりました。おつかれさま！';
+  else{const d0=up[0].test;const same=up.filter(s=>s.test===d0).map(s=>s.n).join('・');const n=Math.round((new Date(d0+'T00:00')-new Date(tk+'T00:00'))/864e5);const dt=new Date(d0+'T00:00');
+   el.innerHTML=`次のテスト：${same}　${dt.getMonth()+1}/${dt.getDate()}(${'日月火水木金土'[dt.getDay()]})　<b>${n===0?'今日！':n===1?'明日！':'あと'+n+'日'}</b>`}}
+ if(nxt){order.splice(order.indexOf(nxt),1);order.unshift(nxt)}
+ grid.innerHTML=order.map(s=>{const t=today[s.id];const live=run&&run.id===s.id;const off=!isAct(s.id)&&!t.done;
+  return `<a class="sub${t.done?' done':''}${off?' off':''}" href="${s.u}" data-id="${s.id}" style="--c:${s.c};--d:${s.d}">
+  ${live?'<span class="badge live">勉強中</span>':t.done?'<span class="badge">✓ 完了</span>':off?'<span class="badge rest">'+(tk>s.test?'テスト終了':'今日はなし')+'</span>':nxt===s?'<span class="badge go1">次はこれ！</span>':''}
+  <div><div class="kanji">${s.k}</div><div class="name">${s.n}</div></div>
+  <div class="tinfo">${testLeft(s,tk)}<br>今日のタスク：${t.done?'完了 ✓':t.pm?'午後 ✓・夜 まだ':off?'なし':'まだ'}</div>
+  <div class="row"><span class="min">今日 ${fmt(t.min)}</span><span class="go">${live?'ひらく →':'スタート →'}</span></div></a>`}).join('');
+
+ const wdn='日月火水木金土';const eday=dayOf(ek());
+ document.getElementById('eday').innerHTML=Array.from({length:14},(_,i)=>{const t=Date.now()-i*864e5;const k=dkey(t);const dt=new Date(t);return `<option value="${k}"${k===ek()?' selected':''}>${dt.getMonth()+1}/${dt.getDate()}(${wdn[dt.getDay()]})${i===0?' 今日':''}</option>`}).join('');
+ edit.innerHTML=S.map(s=>{const t=eday[s.id];
+  return `<div class="erow" style="--c:${s.c}"><span class="n">${s.n}</span>
+  <div class="step"><button class="sq" type="button" data-a="m" data-id="${s.id}" aria-label="${s.n}を5分減らす">−</button><span class="v">${fmt(t.min)}</span><button class="sq" type="button" data-a="p" data-id="${s.id}" aria-label="${s.n}を5分増やす">＋</button></div>
+  <button class="tog" type="button" data-a="t" data-id="${s.id}" aria-pressed="${t.done}">${t.done?'✓ 完了':'未完了'}</button></div>`}).join('');
+
+ const mx=Math.max(60,...days.map(x=>x.sum));
+ const wd='日月火水木金土';
+ week.innerHTML=days.map(x=>{const dt=new Date(x.t);
+  return `<div class="wrow"><span class="d">${dt.getMonth()+1}/${dt.getDate()}(${wd[dt.getDay()]})</span><div class="bar">${S.map(s=>x.d[s.id].min?`<i style="width:${x.d[s.id].min/mx*100}%;background:${s.c}"></i>`:'').join('')}</div><span class="t">${fmt(x.sum)}${S.some(s=>x.d[s.id].done)?`<small>✓${S.filter(s=>x.d[s.id].done).length}科目</small>`:''}</span></div>`}).join('');
+ document.getElementById('legend').innerHTML=S.map(s=>`<span style="--c:${s.c}">${s.n}</span>`).join('');
+
+ const rb=document.getElementById('run');
+ if(run&&SID[run.id]){rb.classList.add('on');rb.style.setProperty('--c',SID[run.id].c);document.getElementById('runWho').textContent=SID[run.id].n;tick(true)}
+ else rb.classList.remove('on');
+};
+let lastAuto=null;
+const tick=force=>{
+ if(!run)return;const ms=Date.now()-run.start;const m=Math.floor(ms/60000);
+ document.getElementById('runClock').textContent=m>=60?`${Math.floor(m/60)}:${pad(m%60)}:${pad(Math.floor(ms/1000)%60)}`:`${m}:${pad(Math.floor(ms/1000)%60)}`;
+ const inp=document.getElementById('runMin');const auto=Math.min(600,Math.round(ms/60000));
+ if(force||inp.value===''||Number(inp.value)===lastAuto){if(document.activeElement!==inp){inp.value=auto;lastAuto=auto}}
+};
+setInterval(()=>tick(false),1000);
+
+grid.addEventListener('click',e=>{const a=e.target.closest('.sub');if(!a)return;const id=a.dataset.id;
+ if(run&&run.id===id)return;
+ (async()=>{if(run)await finish(false);lastAuto=null;await saveRun({id,start:Date.now()});msg(`${SID[id].n}の計測を始めました。`)})();
+});
+edit.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=ek();const day=dayOf(k);const t=day[b.dataset.id];
+ if(b.dataset.a==='p')t.min+=5;else if(b.dataset.a==='m')t.min=Math.max(0,t.min-5);else t.done=!t.done;saveDay(k,day)});
+document.getElementById('bDone').addEventListener('click',()=>finish(true));
+document.getElementById('bPause').addEventListener('click',()=>finish(false));
+document.getElementById('bCancel').addEventListener('click',()=>{if(run){const n=SID[run.id].n;saveRun(null);msg(`${n}の計測を取り消しました。`)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){staleRun();render()}});
+
+lsLoad();staleRun();render();
+if(pending)msg('教材から届いた記録を保存しています…');
+
+(async()=>{
+ let d=null;try{d=await window.claude?.use?.('db')}catch(e){}
+ if(!d){syncState();ready=true;applyIncoming();return}
+ db=d;
+ try{const u=await window.claude.use('user');const w=u?await u.can('data.write'):null;if(w===false)canWrite=false}catch(e){}
+ /* リセット（2026-12-01 追加）：state/reset の at がこの端末のリセット時刻より新しければ、端末の記録も消す */
+ const RK='mai-hub-reset';const lr=()=>{try{return +(localStorage.getItem(RK)||0)}catch(e){return 0}};
+ const doReset=at=>{logs={};dirty={};run=null;lsSave();try{localStorage.setItem(RK,String(at))}catch(e){}render()};
+ try{const r=await db.doc('state/reset').get();const at=r.exists?+((r.data()||{}).at)||0:0;if(at>lr())doReset(at)}catch(e){}
+ db.doc('state/reset').onSnapshot(s=>{const at=s.exists?+((s.data()||{}).at)||0:0;if(at>lr()){doReset(at);location.reload()}},()=>{});
+ syncState();
+ window.addEventListener('online',flush);setInterval(()=>{if(Object.keys(dirty).length)flush()},30000);
+ const timer=setTimeout(()=>msg('記録の読み込みに時間がかかっています…'),10000);
+ let gotRun=false,gotLog=false;
+ const go=()=>{if(gotRun&&gotLog&&!ready){ready=true;applyIncoming()}};
+ db.collection('log').onSnapshot(snap=>{
+  const o={};for(const doc of snap.docs){if(/^\d{4}-\d{2}-\d{2}$/.test(doc.id))o[doc.id]=doc.data()||{}}
+  if(!snap.metadata.fromCache){clearTimeout(timer);if(document.getElementById('msg').textContent.startsWith('記録の読み込み'))msg('')}
+  if(!snap.metadata.fromCache){
+   for(const k in logs){if(!(k in o)&&/^\d{4}-\d{2}-\d{2}$/.test(k))dirty[k]=1}
+   for(const k in dirty){if(logs[k])o[k]=logs[k]}
+   logs=o;lsSave();render();flush();gotLog=true;go()
+  }else if(!snap.empty){for(const k in o){if(!dirty[k])logs[k]=o[k]}render()}
+ },()=>{clearTimeout(timer);msg('記録を読み込めませんでした。');syncState();gotLog=true;go()});
+ db.doc('state/run').onSnapshot(snap=>{
+  const v=snap.exists?snap.data():null;
+  run=v&&SID[v.id]&&num(v.start)>0?{id:v.id,start:num(v.start)}:null;lsSave();if(!staleRun())render();
+  if(!snap.metadata||!snap.metadata.fromCache){gotRun=true;go()}
+ },()=>{gotRun=true;go()});
+})();
+}
+</script>
+</body>
+</html>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script></body></html>
