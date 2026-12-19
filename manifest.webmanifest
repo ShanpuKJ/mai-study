@@ -1,6 +1,6 @@
 {
- "name": "勉強アプリ（中1）",
- "short_name": "勉強",
+ "name": "中1 2学期期末 ふりかえり",
+ "short_name": "2学期期末",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

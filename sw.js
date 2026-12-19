@@ -1,4 +1,4 @@
-const V='app-a25bae069e';const FILES=["./", "index.html", "kokugo.html", "shakai.html", "rika.html", "eigo.html", "eigol.html", "suugakua.html", "suugakub.html", "img/k26a.jpg", "img/k26b.jpg", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+const V='app-10abe348a9';const FILES=["./", "index.html", "kokugo.html", "shakai.html", "rika.html", "eigo.html", "eigol.html", "suugakua.html", "suugakub.html", "img/k26a.jpg", "img/k26b.jpg", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
